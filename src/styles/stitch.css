@@ -224,9 +224,9 @@ textarea::placeholder {
 .home-hero {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
-  align-items: center;
+  align-items: end;
   column-gap: clamp(3rem, 6vw, 6rem);
-  padding-block: 5.25rem 4.75rem;
+  padding-block: 6rem 5.5rem;
 }
 .home-hero h1 {
   font-size: clamp(3.5rem, 5.6vw, 5.1rem);
@@ -242,18 +242,11 @@ textarea::placeholder {
   letter-spacing: -0.01em;
 }
 .home-intro {
-  max-width: 47ch;
-  color: var(--color-muted);
-  font-size: 0.9375rem;
-  line-height: 1.85;
-  margin-block: 1.75rem 1.875rem;
-}
-.home-intro-secondary {
-  max-width: 47ch;
-  margin-block: -0.875rem 1.875rem;
-  color: var(--color-muted);
-  font-size: 0.9375rem;
-  line-height: 1.85;
+  max-width: 40ch;
+  font-size: 1.1875rem;
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  margin-bottom: 2rem;
 }
 .home-text-link {
   display: inline-flex;
@@ -269,14 +262,6 @@ textarea::placeholder {
 .home-text-link:hover {
   text-decoration: underline;
 }
-.home-discover {
-  display: flex;
-  width: fit-content;
-  margin-top: 0.75rem;
-  font-size: 0.8125rem;
-  color: var(--color-muted);
-  font-weight: 400;
-}
 .home-consultation {
   padding: 2.5rem;
   background: var(--color-linen);
@@ -286,17 +271,8 @@ textarea::placeholder {
 .home-consultation:has(#mode-visio:checked) {
   background: var(--color-mint);
 }
-.home-consultation-heading > svg {
-  margin-bottom: 1.5rem;
-}
-.home-consultation h2 {
-  font-size: clamp(1.75rem, 2.5vw, 2.125rem);
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-}
 .home-mode-selector {
   min-width: 0;
-  margin-top: 2rem;
   padding: 0;
   border: 0;
 }
@@ -409,27 +385,6 @@ textarea::placeholder {
   margin-top: 0.375rem;
   font-size: 0.6875rem;
   line-height: 1.7;
-}
-.home-context {
-  display: grid;
-  grid-template-columns: 1fr 1.4fr 1fr;
-  gap: 2rem;
-  padding-block: 1.875rem;
-  border-block: 1px solid var(--color-rule);
-}
-.home-context p {
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-.home-context p > span {
-  display: block;
-  font-size: 0.6875rem;
-  font-weight: 400;
-  color: var(--color-muted);
-  margin-top: 0.375rem;
-}
-.home-context p:last-child {
-  justify-self: end;
 }
 .home-concerns,
 .home-faq {
@@ -544,11 +499,6 @@ textarea::placeholder {
 }
 .home-approach-links a:hover {
   text-decoration: underline;
-}
-.home-about-copy > .home-about-li {
-  font-size: 0.75rem;
-  margin-top: 0.875rem;
-  color: var(--color-mint);
 }
 .home-faq-list details {
   border-bottom: 1px solid var(--color-rule);
@@ -692,9 +642,9 @@ textarea::placeholder {
     min-height: 90px;
   }
   .home-hero {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 2rem;
-    padding-block: 3.5rem;
+    padding-block: 4rem;
   }
   .home-hero h1 {
     font-size: clamp(3rem, 6vw, 4rem);
@@ -702,22 +652,12 @@ textarea::placeholder {
   .home-consultation {
     padding: 1.5rem;
   }
-  .home-consultation h2 {
-    font-size: 1.625rem;
-  }
   .home-mode-information {
     min-height: 170px;
   }
   .home-session-facts {
     flex-wrap: wrap;
     gap: 0.25rem;
-  }
-  .home-context {
-    gap: 1.25rem;
-    grid-template-columns: 1fr 1.3fr 1fr;
-  }
-  .home-context p {
-    font-size: 0.75rem;
   }
   .home-concerns,
   .home-faq,
@@ -773,32 +713,15 @@ textarea::placeholder {
     line-height: 1.07;
   }
   .home-intro {
-    font-size: 0.9375rem;
-    max-width: 44ch;
-    margin-block: 1.5rem;
-  }
-  .home-intro-secondary {
-    max-width: 44ch;
-    margin-block: -0.5rem 1.5rem;
+    font-size: 1.0625rem;
+    margin-bottom: 1.5rem;
   }
   .home-hero-copy > .home-button {
     width: 100%;
     justify-content: space-between;
   }
-  .home-discover {
-    margin-top: 0.75rem;
-  }
   .home-consultation {
     padding: 1.75rem;
-  }
-  .home-consultation h2 {
-    font-size: 1.875rem;
-  }
-  .home-consultation-heading > svg {
-    margin-bottom: 1rem;
-  }
-  .home-mode-selector {
-    margin-top: 1.5rem;
   }
   .home-mode-information {
     min-height: 150px;
@@ -806,20 +729,6 @@ textarea::placeholder {
   .home-session-facts {
     flex-wrap: nowrap;
     margin-top: 0;
-  }
-  .home-context {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-    padding-block: 1.5rem;
-  }
-  .home-context p {
-    font-size: 0.875rem;
-  }
-  .home-context p > span {
-    font-size: 0.75rem;
-  }
-  .home-context p:last-child {
-    justify-self: start;
   }
   .home-concerns,
   .home-faq,
@@ -886,9 +795,6 @@ textarea::placeholder {
   }
   .home-consultation {
     padding: 1.25rem;
-  }
-  .home-consultation h2 {
-    font-size: 1.625rem;
   }
   .home-session-facts {
     flex-wrap: wrap;
