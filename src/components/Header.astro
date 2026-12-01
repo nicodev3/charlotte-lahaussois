@@ -16,39 +16,46 @@ const links = [
 const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
 ---
 
-<a class="home-skip-link" href="#contenu">Aller au contenu</a>
+<a class="home-skip-link" href="#contenu">
+  Aller au contenu
+</a>
 <header class="home-header">
   <div class="home-container home-header-inner">
     <a class="home-brand" href="/" aria-label={`Accueil — ${b.fullName}`}>
-      <span class="home-brand-mark" aria-hidden="true">cl.</span>
-      <span><strong>{b.fullName}</strong><span>{b.title}</span></span>
+      <span class="home-brand-mark" aria-hidden="true">
+        cl.
+      </span>
+      <span>
+        <strong>{b.fullName}</strong>
+        <span>{b.title}</span>
+      </span>
     </a>
     <nav class="home-desktop-nav" aria-label="Navigation principale">
-      {
-        links.map((link) => (
-          <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>
-            {link.label}
-          </a>
-        ))
-      }
+      {links.map((link) => (
+        <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>
+          {link.label}
+        </a>
+      ))}
       <a class="home-button home-button-small" href={bookingHref} {...bookingAttributes}>
         Prendre rendez-vous <ArrowRight size={17} aria-hidden="true" />
       </a>
     </nav>
     <details class="home-menu">
-      <summary aria-label="Ouvrir ou fermer le menu"><Menu size={25} aria-hidden="true" /></summary>
+      <summary aria-label="Ouvrir ou fermer le menu">
+        <Menu size={25} aria-hidden="true" />
+      </summary>
       <nav aria-label="Navigation mobile">
-        {
-          links.map((link) => (
-            <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>
-              {link.label}
-            </a>
-          ))
-        }
-        <a href="/contact/" aria-current={currentPath === "/contact/" ? "page" : undefined}
-          >Contact</a
-        >
-        <a class="home-button" href={bookingHref} {...bookingAttributes}>Prendre rendez-vous</a>
+        {links.map((link) => (
+          <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>
+            {link.label}
+          </a>
+        ))}
+        <a href="/contact/" aria-current={currentPath === "/contact/" ? "page" : undefined}>
+          Contact
+        </a>
+        <a class="home-button" href={bookingHref} {...bookingAttributes}>
+          Prendre rendez-vous
+        </a>
       </nav>
     </details>
   </div>

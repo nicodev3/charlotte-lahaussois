@@ -6,6 +6,10 @@ package-lock.json
 generated/
 exports/
 
+# Fichiers d'outils (agents, skills), hors code du site
+.cursor/
+.impeccable/
+
 # Fichiers propres à chaque site client (évite les conflits lors des synchros template → client)
 src/data/client.json
 src/content/

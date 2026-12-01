@@ -47,4 +47,3 @@ Charlotte Lahaussois est présentée comme « Psychologue du travail & psychoth�
 - Respecter la singularité des situations et des parcours.
 - Rendre les informations pratiques faciles à trouver avant la prise de contact.
 - Présenter avec justesse l’articulation entre vie personnelle et professionnelle.
-

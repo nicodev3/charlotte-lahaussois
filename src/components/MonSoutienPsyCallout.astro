@@ -13,21 +13,19 @@ const showMsp = professionSupportsMonSoutienPsy(client.profession) && msp.enable
 const HeadingTag = `h${headingLevel}` as "h2" | "h3" | "h4";
 ---
 
-{
-  showMsp && (
-    <section
-      class:list={["page-block", className]}
-      data-component="MonSoutienPsyCallout"
-      aria-label="Dispositif Mon soutien psy"
-    >
-      <p class="note">Dispositif de prise en charge</p>
-      <HeadingTag>Mon soutien psy</HeadingTag>
-      <p>
-        <strong>Mon Soutien Psy</strong> permet aux patients d’obtenir un accompagnement
-        psychologique pris en charge, sous conditions, grâce à une prescription médicale. Ce
-        dispositif vise à rendre la psychothérapie plus accessible financièrement.
-      </p>
-      <p>{msp.note.trim()}</p>
-    </section>
-  )
-}
+{showMsp && (
+  <section
+    class:list={["page-block", className]}
+    data-component="MonSoutienPsyCallout"
+    aria-label="Dispositif Mon soutien psy"
+  >
+    <p class="note">Dispositif de prise en charge</p>
+    <HeadingTag>Mon soutien psy</HeadingTag>
+    <p>
+      <strong>Mon Soutien Psy</strong> permet aux patients d’obtenir un accompagnement psychologique
+      pris en charge, sous conditions, grâce à une prescription médicale. Ce dispositif vise à
+      rendre la psychothérapie plus accessible financièrement.
+    </p>
+    <p>{msp.note.trim()}</p>
+  </section>
+)}

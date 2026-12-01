@@ -17,23 +17,19 @@ const waitingListNote = client.practice.waitingListNote ?? "";
 >
   <ContactCard stacked />
 
-  {
-    hasHours && (
-      <div data-component="contact.hours">
-        <ContactHoursBlock />
-        {waitingListNote && <p class="contact-availability">{waitingListNote}</p>}
-      </div>
-    )
-  }
+  {hasHours && (
+    <div data-component="contact.hours">
+      <ContactHoursBlock />
+      {waitingListNote && <p class="contact-availability">{waitingListNote}</p>}
+    </div>
+  )}
 </section>
 
-{
-  waitingListNote && !hasHours && (
-    <section class="page-block" data-component="contact.waiting">
-      <p>{waitingListNote}</p>
-    </section>
-  )
-}
+{waitingListNote && !hasHours && (
+  <section class="page-block" data-component="contact.waiting">
+    <p>{waitingListNote}</p>
+  </section>
+)}
 
 {client.contact.channels.selected.includes("form") && <ContactForm />}
 

@@ -32,15 +32,13 @@ const {
   <Breadcrumb currentLabel={title} />
 
   <main id="contenu" class="home-container interior-page" data-component="page">
-    {
-      !hidePageHeader && (
-        <header class:list={["page-header", Astro.slots.has("actions") && "page-header--actions"]}>
-          <h1>{heading}</h1>
-          {intro && <p class="lead">{intro}</p>}
-          <slot name="actions" />
-        </header>
-      )
-    }
+    {!hidePageHeader && (
+      <header class:list={["page-header", Astro.slots.has("actions") && "page-header--actions"]}>
+        <h1>{heading}</h1>
+        {intro && <p class="lead">{intro}</p>}
+        <slot name="actions" />
+      </header>
+    )}
 
     <div class="page-content">
       <slot />

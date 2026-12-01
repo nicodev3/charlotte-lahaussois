@@ -18,13 +18,11 @@ const sent = Astro.url.searchParams.get("sent") === "1";
     Une réponse vous est apportée rapidement, généralement sous 24 à 48 heures ouvrées.
   </p>
 
-  {
-    sent && (
-      <p role="status" aria-live="polite">
-        Merci : votre message a bien été envoyé.
-      </p>
-    )
-  }
+  {sent && (
+    <p role="status" aria-live="polite">
+      Merci : votre message a bien été envoyé.
+    </p>
+  )}
 
   <form class="space-y-4" method="POST" action={action}>
     <input type="hidden" name="_next" value={nextUrl} />
@@ -85,6 +83,8 @@ const sent = Astro.url.searchParams.get("sent") === "1";
     </div>
 
     <p class="note">Vos informations restent confidentielles et ne sont jamais partagées.</p>
-    <button type="submit" class="cta-primary"> Envoyer le message </button>
+    <button type="submit" class="cta-primary">
+      Envoyer le message
+    </button>
   </form>
 </section>

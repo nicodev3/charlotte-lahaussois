@@ -17,57 +17,66 @@ const hasPortrait = Object.keys(import.meta.glob("../../assets/photos/portrait.w
 <header class="about-intro" data-component="about.intro">
   <div class="about-identity">
     <h1>{client.business.fullName}</h1>
-    <p class="about-role">Psychologue du travail<br />& psychologue-psychothérapeute</p>
-    <a class="home-text-link" href="#parcours"
-      >Découvrir mon parcours <ArrowRight size={18} aria-hidden="true" /></a
-    >
+    <p class="about-role">
+      Psychologue du travail
+      <br />& psychologue-psychothérapeute
+    </p>
+    <a class="home-text-link" href="#parcours">
+      Découvrir mon parcours <ArrowRight size={18} aria-hidden="true" />
+    </a>
   </div>
-  {
-    hasPortrait ? (
-      <PractitionerPortrait class="about-portrait" />
-    ) : (
-      <div class="about-summary">
-        <h2>Présentation</h2>
-        {sidebarSummary && <p>{sidebarSummary}</p>}
-        <p class="about-registration">
-          {client.credentials.license.registrationLabel === "rpps" ? "RPPS" : "ADELI"} :{" "}
-          {client.credentials.license.rppsOrAdeli}
-        </p>
-      </div>
-    )
-  }
+  {hasPortrait ? (
+    <PractitionerPortrait class="about-portrait" />
+  ) : (
+    <div class="about-summary">
+      <h2>Présentation</h2>
+      {sidebarSummary && <p>{sidebarSummary}</p>}
+      <p class="about-registration">
+        {client.credentials.license.registrationLabel === "rpps" ? "RPPS" : "ADELI"} :{" "}
+        {client.credentials.license.rppsOrAdeli}
+      </p>
+    </div>
+  )}
 </header>
 
 <section class="interior-editorial about-story" aria-labelledby="about-story-title">
   <div>
-    <h2 id="about-story-title">Ma pratique<br />et mon approche</h2>
+    <h2 id="about-story-title">
+      Ma pratique
+      <br />
+      et mon approche
+    </h2>
   </div>
-  <div class="interior-prose">{paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div>
+  <div class="interior-prose">
+    {paragraphs.map((paragraph) => (
+      <p>{paragraph}</p>
+    ))}
+  </div>
 </section>
 
-<div id="parcours"><CredentialsPanel /></div>
+<div id="parcours">
+  <CredentialsPanel />
+</div>
 
-{
-  practices.length > 0 && (
-    <section class="about-practices" aria-labelledby="about-practices-title">
-      <>
-        <div>
-          <>
-            <h2 id="about-practices-title">Mes approches</h2>
-            <p>Un accompagnement intégratif, attentif à votre histoire.</p>
-          </>
-        </div>
-        <ul>
-          {practices.map((practice) => (
-            <li>
-              <a href={practice.href}>
-                {practice.label}
-                <ArrowRight size={20} aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </>
-    </section>
-  )
-}
+{practices.length > 0 && (
+  <section class="about-practices" aria-labelledby="about-practices-title">
+    <>
+      <div>
+        <>
+          <h2 id="about-practices-title">Mes approches</h2>
+          <p>Un accompagnement intégratif, attentif à votre histoire.</p>
+        </>
+      </div>
+      <ul>
+        {practices.map((practice) => (
+          <li>
+            <a href={practice.href}>
+              {practice.label}
+              <ArrowRight size={20} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  </section>
+)}

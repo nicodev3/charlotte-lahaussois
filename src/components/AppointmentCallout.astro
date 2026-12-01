@@ -17,16 +17,18 @@ const { class: className } = Astro.props;
   <div>
     <h2 id="contact-titre">Prendre contact</h2>
     <p>
-      Le premier pas peut simplement être un échange.<br />Contactez-moi pour connaître les
-      disponibilités.
+      Le premier pas peut simplement être un échange.
+      <br />
+      Contactez-moi pour connaître les disponibilités.
     </p>
   </div>
   <div class="home-contact-actions">
-    <a class="home-button" href={bookingHref} {...bookingAttributes}
-      >Prendre rendez-vous <ArrowRight size={19} aria-hidden="true" /></a
-    >
-    <a class="home-text-link" href={`tel:${phone}`}
-      ><Phone size={17} aria-hidden="true" />{phone.replace(/(\d{2})(?=\d)/g, "$1 ")}</a
-    >
+    <a class="home-button" href={bookingHref} {...bookingAttributes}>
+      Prendre rendez-vous <ArrowRight size={19} aria-hidden="true" />
+    </a>
+    <a class="home-text-link" href={`tel:${phone}`}>
+      <Phone size={17} aria-hidden="true" />
+      {phone.replace(/(\d{2})(?=\d)/g, "$1 ")}
+    </a>
   </div>
 </section>

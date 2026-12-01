@@ -38,16 +38,16 @@ const deontologie = professionDeontologieFooterLink(client.profession);
     <div class="site-container mb-8 grid grid-cols-1 gap-6 md:grid-cols-3">
       <address class="space-y-1 not-italic" data-component="footer.contact">
         <p class="text-base leading-relaxed">{b.fullName}</p>
-        <p class="text-sm leading-relaxed">{b.title} • {b.city}</p>
         <p class="text-sm leading-relaxed">
-          {
-            businessStreetLines(b).map((line) => (
-              <>
-                {line}
-                <br />
-              </>
-            ))
-          }
+          {b.title} • {b.city}
+        </p>
+        <p class="text-sm leading-relaxed">
+          {businessStreetLines(b).map((line) => (
+            <>
+              {line}
+              <br />
+            </>
+          ))}
           {b.postalCode}&nbsp;{b.city}
         </p>
         <p class="text-sm leading-relaxed">
@@ -62,55 +62,51 @@ const deontologie = professionDeontologieFooterLink(client.profession);
             {b.email}
           </a>
         </p>
-        {
-          license.rppsOrAdeli && (
-            <p class="text-sm leading-relaxed">
-              {registrationLabel} : {license.rppsOrAdeli}
-            </p>
-          )
-        }
-        {
-          client.social.links.length > 0 && (
-            <ul class="flex flex-wrap gap-x-3 gap-y-1 pt-2">
-              {client.social.links.map((link) => (
-                <li>
-                  <a
-                    class="text-sm leading-relaxed"
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )
-        }
+        {license.rppsOrAdeli && (
+          <p class="text-sm leading-relaxed">
+            {registrationLabel} : {license.rppsOrAdeli}
+          </p>
+        )}
+        {client.social.links.length > 0 && (
+          <ul class="flex flex-wrap gap-x-3 gap-y-1 pt-2">
+            {client.social.links.map((link) => (
+              <li>
+                <a
+                  class="text-sm leading-relaxed"
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </address>
 
       <div class="flex flex-col items-start gap-2" data-component="footer.booking">
         <a
           class="cta-primary cta-primary--footer"
           href={bookingHref}
-          {...bookingExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}}
+          {...(bookingExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         >
           <CalendarDays class="size-4 shrink-0" size={16} aria-hidden="true" />
           {SITE_BOOKING_PRIMARY_LABEL}
         </a>
-        <a class="text-base" href={SITE_BOOKING_SECONDARY_HREF}>{SITE_BOOKING_SECONDARY_LABEL}</a>
+        <a class="text-base" href={SITE_BOOKING_SECONDARY_HREF}>
+          {SITE_BOOKING_SECONDARY_LABEL}
+        </a>
       </div>
 
       <div class="flex flex-col gap-3" data-component="footer.sitemap">
         <h2 class="text-base">Plan du site</h2>
         <nav class="flex flex-col gap-3" aria-label="Navigation pied de page">
-          {
-            siteMapItems.map((item) => (
-              <a class="text-sm" href={item.href}>
-                {item.label}
-              </a>
-            ))
-          }
+          {siteMapItems.map((item) => (
+            <a class="text-sm" href={item.href}>
+              {item.label}
+            </a>
+          ))}
         </nav>
       </div>
     </div>
@@ -125,23 +121,25 @@ const deontologie = professionDeontologieFooterLink(client.profession);
       </span>
 
       <ul class="flex flex-wrap gap-x-3 gap-y-1">
-        <li><a href="/mentions-legales/">Mentions légales</a></li>
-        <li><a href="/mentions-legales/#donnees-personnelles">Données personnelles</a></li>
-        {
-          deontologie && (
-            <li>
-              <a
-                class="inline-flex items-center gap-1"
-                href={deontologie.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {deontologie.label}
-                <ExternalLink class="size-3.5 shrink-0" size={14} aria-hidden="true" />
-              </a>
-            </li>
-          )
-        }
+        <li>
+          <a href="/mentions-legales/">Mentions légales</a>
+        </li>
+        <li>
+          <a href="/mentions-legales/#donnees-personnelles">Données personnelles</a>
+        </li>
+        {deontologie && (
+          <li>
+            <a
+              class="inline-flex items-center gap-1"
+              href={deontologie.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {deontologie.label}
+              <ExternalLink class="size-3.5 shrink-0" size={14} aria-hidden="true" />
+            </a>
+          </li>
+        )}
       </ul>
     </div>
   </div>

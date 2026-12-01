@@ -19,84 +19,84 @@ const accessNote = client.contact.accessNote ?? "";
   <div class:list={["grid gap-6", !stacked && "md:grid-cols-2"]}>
     <div class="contact-details">
       <h2>Me contacter</h2>
-      {
-        channels.has("phone") && (
-          <a class="contact-channel" href={`tel:${b.phone.replace(/\s/g, "")}`}>
-            <>
-              <Phone size={21} aria-hidden="true" />
-              <span>
-                <>
-                  <span>Par téléphone</span>
-                  <strong>{b.phone.replace(/\s/g, "").replace(/(\d{2})(?=\d)/g, "$1 ")}</strong>
-                </>
-              </span>
-              <ArrowUpRight size={19} aria-hidden="true" />
-            </>
-          </a>
-        )
-      }
-      {
-        channels.has("email") && (
-          <a class="contact-channel" href={`mailto:${b.email}`}>
-            <>
-              <Mail size={21} aria-hidden="true" />
-              <span>
-                <>
-                  <span>Par e-mail</span>
-                  <strong>{b.email}</strong>
-                </>
-              </span>
-              <ArrowUpRight size={19} aria-hidden="true" />
-            </>
-          </a>
-        )
-      }
-      {
-        channels.has("other") && client.contact.channels.other && (
-          <p>{client.contact.channels.other}</p>
-        )
-      }
-      {
-        (channels.has("whatsapp") || channels.has("doctolib")) && (
-          <div class="flex flex-wrap gap-3 pt-2">
-            {channels.has("whatsapp") && (
-              <a
-                href={resolvedWhatsappHref(client)}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="cta-secondary cta-secondary--sm"
-              >
-                <MessageCircle class="size-4 shrink-0" size={16} aria-hidden="true" />
-                WhatsApp
-              </a>
-            )}
-            {channels.has("doctolib") && (
-              <a
-                href={resolvedBookingPrimaryHref(client)}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="cta-secondary cta-secondary--sm"
-              >
-                <CalendarDays class="size-4 shrink-0" size={16} aria-hidden="true" />
-                Message via Doctolib
-              </a>
-            )}
-          </div>
-        )
-      }
+      {channels.has("phone") && (
+        <a class="contact-channel" href={`tel:${b.phone.replace(/\s/g, "")}`}>
+          <>
+            <Phone size={21} aria-hidden="true" />
+            <span>
+              <>
+                <span>Par téléphone</span>
+                <strong>{b.phone.replace(/\s/g, "").replace(/(\d{2})(?=\d)/g, "$1 ")}</strong>
+              </>
+            </span>
+            <ArrowUpRight size={19} aria-hidden="true" />
+          </>
+        </a>
+      )}
+      {channels.has("email") && (
+        <a class="contact-channel" href={`mailto:${b.email}`}>
+          <>
+            <Mail size={21} aria-hidden="true" />
+            <span>
+              <>
+                <span>Par e-mail</span>
+                <strong>{b.email}</strong>
+              </>
+            </span>
+            <ArrowUpRight size={19} aria-hidden="true" />
+          </>
+        </a>
+      )}
+      {channels.has("other") && client.contact.channels.other && (
+        <p>{client.contact.channels.other}</p>
+      )}
+      {(channels.has("whatsapp") || channels.has("doctolib")) && (
+        <div class="flex flex-wrap gap-3 pt-2">
+          {channels.has("whatsapp") && (
+            <a
+              href={resolvedWhatsappHref(client)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-secondary cta-secondary--sm"
+            >
+              <MessageCircle class="size-4 shrink-0" size={16} aria-hidden="true" />
+              WhatsApp
+            </a>
+          )}
+          {channels.has("doctolib") && (
+            <a
+              href={resolvedBookingPrimaryHref(client)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-secondary cta-secondary--sm"
+            >
+              <CalendarDays class="size-4 shrink-0" size={16} aria-hidden="true" />
+              Message via Doctolib
+            </a>
+          )}
+        </div>
+      )}
       <div class="contact-address">
-        <h3>Au cabinet</h3><address>
-          {businessStreetLines(b).map((line) => <p>{line}</p>)}<p>{b.postalCode} {b.city}</p>
-        </address>{accessNote && <p class="note">{accessNote}</p>}<a
+        <h3>Au cabinet</h3>
+        <address>
+          {businessStreetLines(b).map((line) => (
+            <p>{line}</p>
+          ))}
+          <p>
+            {b.postalCode} {b.city}
+          </p>
+        </address>
+        {accessNote && <p class="note">{accessNote}</p>}
+        <a
           class="home-text-link"
           href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(businessAddressText(b))}`}
           target="_blank"
           rel="noopener noreferrer"
-          ><MapPin size={17} aria-hidden="true" />Localiser le cabinet<ArrowUpRight
-            size={16}
-            aria-hidden="true"
-          /></a
         >
+          <MapPin size={17} aria-hidden="true" />
+          Localiser le cabinet
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
       </div>
     </div>
     <div class="contact-map-section">
@@ -106,8 +106,10 @@ const accessNote = client.contact.accessNote ?? "";
         data-map-toggle
         aria-expanded="false"
         aria-controls="cabinet-map"
-        >Afficher la carte interactive<ArrowUpRight size={17} aria-hidden="true" /></button
       >
+        Afficher la carte interactive
+        <ArrowUpRight size={17} aria-hidden="true" />
+      </button>
       <p class="contact-map-status" role="status"></p>
       <div
         id="cabinet-map"
@@ -119,8 +121,7 @@ const accessNote = client.contact.accessNote ?? "";
         data-map-name={b.fullName}
         aria-label={`Carte du cabinet de ${b.fullName}`}
         hidden
-      >
-      </div>
+      ></div>
     </div>
   </div>
 </section>

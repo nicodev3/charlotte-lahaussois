@@ -56,12 +56,12 @@ const concerns = [
       </h1>
       <p class="home-intro">{copy.data.chapo}</p>
       {copy.data.introduction && <p class="home-intro-secondary">{copy.data.introduction}</p>}
-      <a class="home-button" href={bookingHref} {...bookingAttributes}
-        >Prendre rendez-vous <ArrowRight size={19} aria-hidden="true" /></a
-      >
-      <a class="home-text-link home-discover" href="#accompagnement"
-        >Découvrir l’accompagnement <ArrowDown size={16} aria-hidden="true" /></a
-      >
+      <a class="home-button" href={bookingHref} {...bookingAttributes}>
+        Prendre rendez-vous <ArrowRight size={19} aria-hidden="true" />
+      </a>
+      <a class="home-text-link home-discover" href="#accompagnement">
+        Découvrir l’accompagnement <ArrowDown size={16} aria-hidden="true" />
+      </a>
     </div>
     <div class="home-consultation" aria-labelledby="consultation-titre">
       <div class="home-consultation-heading">
@@ -71,26 +71,38 @@ const concerns = [
       <fieldset class="home-mode-selector">
         <legend>Où souhaitez-vous consulter ?</legend>
         <div class="home-mode-options">
-          <label class="home-mode-choice"
-            ><input
+          <label class="home-mode-choice">
+            <input
               id="mode-cabinet"
               type="radio"
               name="consultation-mode"
               value="cabinet"
               checked
-            /><span><MapPin size={17} aria-hidden="true" />Au cabinet</span></label
-          >
-          <label class="home-mode-choice"
-            ><input id="mode-visio" type="radio" name="consultation-mode" value="visio" /><span
-              ><Video size={18} aria-hidden="true" />En visio</span
-            ></label
-          >
+            />
+            <span>
+              <MapPin size={17} aria-hidden="true" />
+              Au cabinet
+            </span>
+          </label>
+          <label class="home-mode-choice">
+            <input id="mode-visio" type="radio" name="consultation-mode" value="visio" />
+            <span>
+              <Video size={18} aria-hidden="true" />
+              En visio
+            </span>
+          </label>
         </div>
       </fieldset>
       <div class="home-mode-information" aria-live="polite" aria-atomic="true">
         <div id="cabinet-info">
           <h3>À Versailles – Le Chesnay</h3>
-          <address>{b.addressLine2}<br />{b.addressLine1}<br />{b.postalCode} {b.city}</address>
+          <address>
+            {b.addressLine2}
+            <br />
+            {b.addressLine1}
+            <br />
+            {b.postalCode} {b.city}
+          </address>
           <p class="home-access">{client.contact.accessNote}</p>
         </div>
         <div id="visio-info">
@@ -101,34 +113,35 @@ const concerns = [
           </p>
         </div>
       </div>
-      {
-        consultation && (
-          <div class="home-session-facts">
-            <>
-              <span>{consultation.name}</span>
-              <span>
-                {consultation.durationMinutes} min <span aria-hidden="true">/</span>{" "}
-                {consultation.price} €
-              </span>
-            </>
-          </div>
-        )
-      }
-      <a class="home-consultation-link" href={bookingHref} {...bookingAttributes}
-        >Convenir d’un rendez-vous <ArrowRight size={20} aria-hidden="true" /></a
-      >
+      {consultation && (
+        <div class="home-session-facts">
+          <>
+            <span>{consultation.name}</span>
+            <span>
+              {consultation.durationMinutes} min <span aria-hidden="true">/</span>{" "}
+              {consultation.price} €
+            </span>
+          </>
+        </div>
+      )}
+      <a class="home-consultation-link" href={bookingHref} {...bookingAttributes}>
+        Convenir d’un rendez-vous <ArrowRight size={20} aria-hidden="true" />
+      </a>
       <p class="home-availability">{client.practice.waitingListNote}</p>
     </div>
   </section>
 
   <div class="home-container home-context" aria-label="Les consultations en bref">
     <p>
-      Vie professionnelle & personnelle <span
-        >Accompagnement des entreprises et des particuliers</span
-      >
+      Vie professionnelle & personnelle{" "}
+      <span>Accompagnement des entreprises et des particuliers</span>
     </p>
-    <p>Adultes & grands adolescents <span>À partir du lycée</span></p>
-    <p>Français & anglais <span>Au cabinet ou en visioconférence</span></p>
+    <p>
+      Adultes & grands adolescents <span>À partir du lycée</span>
+    </p>
+    <p>
+      Français & anglais <span>Au cabinet ou en visioconférence</span>
+    </p>
   </div>
 
   <section
@@ -144,21 +157,19 @@ const concerns = [
       </p>
     </div>
     <div class="home-concern-list">
-      {
-        workAudiences.map((audience) => (
-          <a class="home-concern" href={audience.href}>
-            <>
-              <div>
-                <>
-                  <h3>{audience.title}</h3>
-                  <p>{audience.text}</p>
-                </>
-              </div>
-              <ArrowRight size={22} stroke-width={1.5} aria-hidden="true" />
-            </>
-          </a>
-        ))
-      }
+      {workAudiences.map((audience) => (
+        <a class="home-concern" href={audience.href}>
+          <>
+            <div>
+              <>
+                <h3>{audience.title}</h3>
+                <p>{audience.text}</p>
+              </>
+            </div>
+            <ArrowRight size={22} stroke-width={1.5} aria-hidden="true" />
+          </>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -169,26 +180,24 @@ const concerns = [
         Un événement, une période difficile, un sentiment qui s’installe. Vous pouvez venir avec vos
         questions, même si les mots ne sont pas encore là.
       </p>
-      <a class="home-text-link" href="/pourquoi-consulter/"
-        >Les motifs de consultation <ArrowRight size={18} aria-hidden="true" /></a
-      >
+      <a class="home-text-link" href="/pourquoi-consulter/">
+        Les motifs de consultation <ArrowRight size={18} aria-hidden="true" />
+      </a>
     </div>
     <div class="home-concern-list">
-      {
-        concerns.map((concern) => (
-          <a class="home-concern" href="/pourquoi-consulter/">
-            <>
-              <div>
-                <>
-                  <h3>{concern.title}</h3>
-                  <p>{concern.text}</p>
-                </>
-              </div>
-              <ArrowRight size={22} stroke-width={1.5} aria-hidden="true" />
-            </>
-          </a>
-        ))
-      }
+      {concerns.map((concern) => (
+        <a class="home-concern" href="/pourquoi-consulter/">
+          <>
+            <div>
+              <>
+                <h3>{concern.title}</h3>
+                <p>{concern.text}</p>
+              </>
+            </div>
+            <ArrowRight size={22} stroke-width={1.5} aria-hidden="true" />
+          </>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -196,10 +205,13 @@ const concerns = [
     <div class="home-container home-about-grid">
       <div class="home-about-title">
         <h2 id="approche-titre">
-          Une pratique<br /><span>intégrative</span>
+          Une pratique
+          <br />
+          <span>intégrative</span>
         </h2>
         <p class="home-signature">
-          {b.fullName}<span>Psychologue du travail & psychothérapeute</span>
+          {b.fullName}
+          <span>Psychologue du travail & psychothérapeute</span>
         </p>
       </div>
       <div class="home-about-copy">
@@ -212,18 +224,16 @@ const concerns = [
           explorons ce que vous traversez, en tenant compte de votre histoire et du lien entre votre
           esprit et votre corps.
         </p>
-        <a class="home-text-link" href="/a-propos/"
-          >Découvrir mon parcours et mon approche <ArrowRight size={18} aria-hidden="true" /></a
-        >
+        <a class="home-text-link" href="/a-propos/">
+          Découvrir mon parcours et mon approche <ArrowRight size={18} aria-hidden="true" />
+        </a>
         <div class="home-approach-links" aria-label="Les approches proposées">
-          {
-            practices.map((practice) => (
-              <a href={practice.href}>
-                {practice.label}
-                <ArrowRight size={15} aria-hidden="true" />
-              </a>
-            ))
-          }
+          {practices.map((practice) => (
+            <a href={practice.href}>
+              {practice.label}
+              <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          ))}
         </div>
         <p class="home-about-li">Également formée à la LI-ICV, Intégration du cycle de la vie.</p>
       </div>
@@ -234,26 +244,26 @@ const concerns = [
     <div class="home-section-intro">
       <h2 id="questions-titre">Questions fréquentes</h2>
       <p>Quelques repères pour aborder ce premier rendez-vous plus sereinement.</p>
-      <a class="home-text-link" href="/contact/"
-        >Une autre question ? Écrivez-moi <ArrowRight size={18} aria-hidden="true" /></a
-      >
+      <a class="home-text-link" href="/contact/">
+        Une autre question ? Écrivez-moi <ArrowRight size={18} aria-hidden="true" />
+      </a>
     </div>
     <div class="home-faq-list">
-      {
-        questions.map((question) => (
-          <details>
-            <>
-              <summary>
-                {question.question}
-                <ChevronDown size={19} aria-hidden="true" />
-              </summary>
-              <p>{question.answer}</p>
-            </>
-          </details>
-        ))
-      }
+      {questions.map((question) => (
+        <details>
+          <>
+            <summary>
+              {question.question}
+              <ChevronDown size={19} aria-hidden="true" />
+            </summary>
+            <p>{question.answer}</p>
+          </>
+        </details>
+      ))}
     </div>
   </section>
-  <div class="home-container"><MonSoutienPsyCallout headingLevel={2} /></div>
+  <div class="home-container">
+    <MonSoutienPsyCallout headingLevel={2} />
+  </div>
   <AppointmentCallout class="home-container" />
 </main>

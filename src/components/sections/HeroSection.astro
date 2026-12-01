@@ -42,7 +42,7 @@ const bookingExternal = bookingPrimaryIsExternal(bookingHref);
       <a
         href={bookingHref}
         class="cta-primary cta-primary--sm"
-        {...bookingExternal ? { target: "_blank", rel: "noopener noreferrer" } : {}}
+        {...(bookingExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
         <CalendarDays class="size-4 shrink-0" size={16} aria-hidden="true" />
         {SITE_BOOKING_PRIMARY_LABEL}

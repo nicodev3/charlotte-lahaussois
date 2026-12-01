@@ -30,16 +30,13 @@ const oauthBaseUrl = PUBLIC_DECAP_OAUTH_BASE_URL?.replace(/\/$/, "") ?? "";
     </style>
   </head>
   <body>
-    {
-      !repoConfigured && (
-        <p class="cms-setup-banner">
-          Dépôt GitHub non configuré (valeur actuelle : {repo}). Renseignez
-          <code>PUBLIC_GITHUB_REPO</code> (owner/repo) ou <code>src/data/cms.json</code>, puis
-          rebuild. En local, lancez aussi <code>npm run cms</code> à côté de{" "}
-          <code>npm run dev</code>.
-        </p>
-      )
-    }
+    {!repoConfigured && (
+      <p class="cms-setup-banner">
+        Dépôt GitHub non configuré (valeur actuelle : {repo}). Renseignez
+        <code>PUBLIC_GITHUB_REPO</code> (owner/repo) ou <code>src/data/cms.json</code>, puis
+        rebuild. En local, lancez aussi <code>npm run cms</code> à côté de <code>npm run dev</code>.
+      </p>
+    )}
     <script is:inline define:vars={{ config, oauthBaseUrl }}>
       const resolved = {
         ...config,

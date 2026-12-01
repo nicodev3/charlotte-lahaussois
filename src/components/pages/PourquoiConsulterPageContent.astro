@@ -7,13 +7,11 @@ const specialtyLabels = client.practice.specialties;
 
 <section class="page-block" data-component="motifs.list">
   <ul>
-    {
-      specialtyLabels.map((label) => (
-        <li data-component="motifs.item">
-          <h2>{label}</h2>
-          <p>{getSpecialtyMotifSummary(label)}</p>
-        </li>
-      ))
-    }
+    {specialtyLabels.map((label) => (
+      <li data-component="motifs.item">
+        <h2>{label}</h2>
+        <p>{getSpecialtyMotifSummary(label)}</p>
+      </li>
+    ))}
   </ul>
 </section>

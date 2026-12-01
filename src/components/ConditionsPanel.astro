@@ -36,7 +36,9 @@ const c = client.conditions;
   <div data-component="conditions.limits">
     <p class="note">Limites</p>
     <ul>
-      {CONDITIONS_LIMITS_ITEMS.map((item) => <li class="note">{item}</li>)}
+      {CONDITIONS_LIMITS_ITEMS.map((item) => (
+        <li class="note">{item}</li>
+      ))}
     </ul>
   </div>
 </section>

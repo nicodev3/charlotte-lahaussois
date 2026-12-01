@@ -66,7 +66,9 @@ const faqPageJsonLd = JSON.stringify({
     <meta property="og:url" content={pageUrl} />
     <meta property="og:site_name" content={client.seo.siteName} />
     <meta property="og:image" content={client.seo.ogImage} />
-    {fontVariables.map((cssVariable) => <Font cssVariable={cssVariable as never} preload />)}
+    {fontVariables.map((cssVariable) => (
+      <Font cssVariable={cssVariable as never} preload />
+    ))}
     <script is:inline type="application/ld+json" set:html={mainEntityJsonLd} />
     <script is:inline type="application/ld+json" set:html={faqPageJsonLd} />
   </head>
