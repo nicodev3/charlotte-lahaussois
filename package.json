@@ -38,6 +38,10 @@
   "overrides": {
     "@lucide/astro": {
       "astro": "$astro"
+    },
+    "@decap/cli": {
+      "@hapi/joi": "npm:joi@^18.3.2",
+      "zod": "$zod"
     }
   },
   "devDependencies": {
