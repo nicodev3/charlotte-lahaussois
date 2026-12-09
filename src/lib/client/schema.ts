@@ -203,6 +203,17 @@ export const ClientSchema = z
           )
           .default([]),
         affiliations: z.array(z.string().min(1)).default([]),
+        /** Expériences professionnelles affichées dans le parcours (page Qui suis-je). */
+        experiences: z
+          .array(
+            z.object({
+              role: z.string().min(1),
+              organization: optionalClientString(),
+              description: optionalClientString(),
+              period: optionalClientString(),
+            }),
+          )
+          .default([]),
         experienceYears: z.number().int().min(0).max(80).optional(),
       })
       .default({
@@ -213,6 +224,7 @@ export const ClientSchema = z
         degrees: [],
         trainings: [],
         affiliations: [],
+        experiences: [],
       }),
     conditions: z
       .object({

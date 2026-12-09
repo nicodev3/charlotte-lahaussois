@@ -973,3 +973,10 @@
     padding: 2rem;
   }
 }
+.credentials-columns.credentials-experience {
+  grid-template-columns: minmax(0, 1fr);
+}
+.credentials-experience li p {
+  max-width: 75ch;
+  line-height: 1.8;
+}

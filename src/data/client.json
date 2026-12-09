@@ -70,33 +70,29 @@
         },
         "degrees": [
             {
-                "label": "DU Attachement Master 2 Psychologie clinique et psychopathologie",
-                "institution": "Université Rouen",
-                "year": "en cours"
+                "label": "DU Attachement — Psychothérapie attachementiste",
+                "institution": "Université de Rouen Normandie",
+                "year": "2025 – 2027 (en cours)"
             },
             {
-                "label": "Titre de Psychologue ARS",
-                "year": "2016"
-            },
-            {
-                "label": "Psychologue intégrative",
-                "institution": "NFL",
+                "label": "Titre de psychothérapeute ARS — Psychanalyse et psychothérapie",
+                "institution": "EPHEP",
                 "year": "2017"
             },
             {
-                "label": "DESS Psychologue du travail (Master 2)",
-                "institution": "Université René Descartes",
+                "label": "DESS Psychologie du travail",
+                "institution": "Université Paris V",
                 "year": "1997"
             }
         ],
         "trainings": [
             {
-                "label": "Agrée LI ICV",
+                "label": "LI-ICV (Lifespan Integration / Intégration du Cycle de la Vie) — praticienne agréée",
                 "provider": "Institut Double Hélice",
                 "year": "2023"
             },
             {
-                "label": "Théorie Polyvagale",
+                "label": "Théorie polyvagale",
                 "provider": "Institut Double Hélice",
                 "year": "2021"
             },
@@ -104,10 +100,38 @@
                 "label": "Trauma et dissociation (niveau 1)",
                 "provider": "Institut Double Hélice",
                 "year": "2020"
+            },
+            {
+                "label": "Psychodrame — CMP Montrouge (2 ans)",
+                "provider": "Association Alfred PP",
+                "year": "2015 – 2017"
+            },
+            {
+                "label": "Psychanalyse intégrative",
+                "provider": "Nouvelle Faculté Libre (NFL)",
+                "year": "2012 – 2020"
             }
         ],
         "affiliations": [
             "Association des thérapeute LI ICV France - LI France"
+        ],
+        "experiences": [
+            {
+                "role": "Psychologue – psychothérapeute en libéral",
+                "organization": "Cabinet libéral, Versailles",
+                "period": "2017 – aujourd’hui",
+                "description": "Psychologue du travail auprès d’entreprises et en libéral, et psychothérapeute ARS. Une pratique intégrative, étayée par la thérapie de l’attachement, les approches informées par le trauma et principalement le LI-ICV : burn-out, troubles de l’attachement, traumatismes, manque de confiance en soi…"
+            },
+            {
+                "role": "Psychologue du travail",
+                "organization": "MGEN",
+                "period": "sept. 2022 – janv. 2026",
+                "description": "Accompagnement de personnes en burn-out ou en arrêt longue maladie vers un retour progressif à leur poste ou une reconversion adaptée à leur situation ; évaluation, avec elles et avec l’entreprise, des risques psychosociaux à court, moyen et long terme ; mise en place d’un programme tuteurs, tutorés et stagiaires ; formation des tuteurs."
+            },
+            {
+                "role": "Communauté Psychologues Solidaires",
+                "period": "mars – mai 2020"
+            }
         ]
     },
     "conditions": {
