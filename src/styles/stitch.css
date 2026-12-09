@@ -127,10 +127,21 @@ textarea::placeholder {
   flex-shrink: 0;
 }
 .home-brand-mark {
-  font-size: 3rem;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  position: relative;
+  width: 3rem;
+  aspect-ratio: 6 / 7;
+  flex: none;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+.home-brand-mark img {
+  /* Frame the symbol above the lettering in the source artwork. */
+  position: absolute;
+  top: -17%;
+  left: -110.4%;
+  width: 320%;
+  max-width: none;
+  height: auto;
 }
 .home-brand strong {
   display: block;
@@ -691,7 +702,7 @@ textarea::placeholder {
     gap: 0.625rem;
   }
   .home-brand-mark {
-    font-size: 2.5rem;
+    width: 2.5rem;
   }
   .home-brand strong {
     font-size: 0.8125rem;
@@ -801,7 +812,7 @@ textarea::placeholder {
     gap: 0.5rem;
   }
   .home-brand-mark {
-    font-size: 2.125rem;
+    width: 2.125rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

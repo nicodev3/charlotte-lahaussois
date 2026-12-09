@@ -1,5 +1,7 @@
 ---
 import { ArrowRight, ChevronDown, Menu } from "@lucide/astro";
+import { Image } from "astro:assets";
+import logo from "../assets/logo-charlotte-lahaussois.png";
 import { client } from "../lib/client";
 import { resolvedBookingPrimaryHref, bookingPrimaryIsExternal } from "../lib/client/siteBooking";
 import { getMainNavigation } from "../lib/siteNavigation";
@@ -26,8 +28,8 @@ const currentState = (link: (typeof links)[number]) =>
 <header class="home-header">
   <div class="home-container home-header-inner">
     <a class="home-brand" href="/" aria-label={`Accueil — ${b.fullName}`}>
-      <span class="home-brand-mark" aria-hidden="true">
-        cl.
+      <span class="home-brand-mark">
+        <Image src={logo} alt="" width={320} format="webp" />
       </span>
       <span>
         <strong>{b.fullName}</strong>
