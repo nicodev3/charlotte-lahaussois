@@ -3,27 +3,114 @@ import { ArrowRight, ChevronDown, MapPin, Video } from "@lucide/astro";
 import { client } from "../lib/client";
 import { getOffers } from "../lib/offers";
 import { getSiteCopy } from "../lib/siteCopy";
-import { resolvedBookingPrimaryHref, bookingPrimaryIsExternal } from "../lib/client/siteBooking";
+import {
+  resolvedBookingPrimaryHref,
+  resolvedBookingPrimaryLabel,
+  bookingPrimaryIsExternal,
+} from "../lib/client/siteBooking";
 import { resolvedFaqEntries } from "../lib/client/faqPresets";
+import { enabledContactHoursRows } from "../lib/client/contactHours";
+import { frenchQuotes } from "../lib/client/frenchTypography";
 import MonSoutienPsyCallout from "./MonSoutienPsyCallout.astro";
 import Header from "./Header.astro";
 import AppointmentCallout from "./AppointmentCallout.astro";
 
 const b = client.business;
 const bookingHref = resolvedBookingPrimaryHref(client);
+const bookingLabel = resolvedBookingPrimaryLabel(client);
 const bookingAttributes = bookingPrimaryIsExternal(bookingHref)
   ? { target: "_blank", rel: "noopener noreferrer" }
   : {};
 const copy = await getSiteCopy("accueil");
 const consultation = client.pricing.items[0];
-const questions = resolvedFaqEntries(client.profession, client.contact.bookingUrl);
+const reducedRateNote = client.pricing.reducedRateNote?.trim();
+/** Jours tirés des horaires de contact : « VISIO uniquement » distingue les jours sans cabinet. */
+const hourRows = enabledContactHoursRows(client.contact.hours);
+const isVisioOnly = (value: string) => /visio\s+uniquement/i.test(value);
+const frenchList = (days: string[]) =>
+  days.length > 1 ? `${days.slice(0, -1).join(", ")} et ${days.at(-1)}` : (days[0] ?? "");
+const cabinetDays = frenchList(
+  hourRows.filter((row) => !isVisioOnly(row.value)).map((row) => `le ${row.label.toLowerCase()}`),
+);
+const visioOnlyDays = frenchList(
+  hourRows.filter((row) => isVisioOnly(row.value)).map((row) => `le ${row.label.toLowerCase()}`),
+);
+const questions = resolvedFaqEntries(
+  client.profession,
+  client.contact.bookingUrl,
+  client.pricing.items[0],
+);
 const particulierOffers = await getOffers("particuliers");
 const [companyOffer] = await getOffers("entreprises");
+const faqGroups = [
+  { id: "faq-vous", title: "Pour vous", items: questions },
+  ...(companyOffer
+    ? [
+        {
+          id: "faq-entreprise",
+          title: "Pour votre entreprise",
+          items: [
+            {
+              id: "companyIntervention",
+              question: "Comment se passe une intervention en entreprise ?",
+              answer:
+                "Un premier échange permet de comprendre votre situation et vos attentes. Je vous adresse ensuite une proposition d’intervention et un devis adaptés.",
+            },
+            {
+              id: "companyConfidentiality",
+              question: "Qu’est-ce qui est partagé avec l’entreprise ?",
+              answer:
+                "Le contenu des échanges avec un salarié reste confidentiel : seuls les éléments utiles à l’organisation, par exemple pour préparer un retour au poste, sont partagés, et toujours avec son accord.",
+            },
+          ],
+        },
+      ]
+    : []),
+];
+const individualWorkOffer = particulierOffers.find((offer) =>
+  offer.href.includes("souffrance-au-travail"),
+);
+const workExperience = client.credentials.experiences.find(
+  (experience) =>
+    experience.organization &&
+    experience.period &&
+    experience.role.toLowerCase().includes("psychologue du travail"),
+);
+const companyServices = [
+  {
+    title: "Le retour après un burn-out",
+    text: "Préparer la reprise avec le salarié, et aider managers et RH à réunir les conditions d’un retour durable.",
+  },
+  {
+    title: "Les groupes de co-développement",
+    text: "Animer des groupes de pairs qui s’entraident à partir de situations concrètes, dans un cadre confidentiel.",
+  },
+  {
+    title: "La prévention et la formation",
+    text: "Ateliers et formations sur l’épuisement professionnel, les risques psychosociaux, le stress et les relations au travail.",
+  },
+];
 const approaches = [
-  { label: "Attachement", anchor: "attachement" },
-  { label: "Analyse transactionnelle", anchor: "analyse-transactionnelle" },
-  { label: "Bioénergie", anchor: "bioénergie" },
-  { label: "Gestalt-thérapie", anchor: "gestalt-thérapie" },
+  {
+    label: "LI-ICV (Intégration du cycle de la vie)",
+    gloss: "Une méthode qui associe le corps et la mémoire pour intégrer des événements vécus, même anciens.",
+  },
+  {
+    label: "Attachement",
+    gloss: "Comprendre comment nos premiers liens façonnent notre manière d’entrer en relation.",
+  },
+  {
+    label: "Analyse transactionnelle",
+    gloss: "Repérer les schémas qui se répètent, pour choisir aujourd’hui ce qui est bon pour soi.",
+  },
+  {
+    label: "Bioénergie",
+    gloss: "Un travail corporel, toujours proposé et jamais imposé, sur ce que le corps retient.",
+  },
+  {
+    label: "Gestalt-thérapie",
+    gloss: "Prendre conscience, ici et maintenant, de ses besoins et de ses émotions.",
+  },
 ];
 ---
 
@@ -31,58 +118,112 @@ const approaches = [
 
 <main id="contenu" class="home-page" data-component="home-page">
   <section class="home-container home-hero" aria-labelledby="accueil-titre">
-    <h1 id="accueil-titre">
-      {b.fullName} <span>{b.title}</span>
-    </h1>
     <div class="home-hero-copy">
-      <p class="home-intro">{copy.data.chapo}</p>
-      <a class="home-button" href={bookingHref} {...bookingAttributes}>
-        Prendre rendez-vous <ArrowRight size={19} aria-hidden="true" />
+      <h1 id="accueil-titre">
+        Retrouver des repères, <span>dans sa vie personnelle</span> <span>comme au travail.</span>
+      </h1>
+      <p class="home-intro">
+        {b.fullName}, {b.title.toLowerCase().replace(" & ", " et ")} à {b.city.replace(" - ", " – ")} et en visioconférence.
+      </p>
+      <a class="home-button home-hero-cta" href={bookingHref} {...bookingAttributes}>
+        {bookingLabel} <ArrowRight size={19} aria-hidden="true" />
       </a>
-    </div>
-  </section>
-
-  <section id="approche" class="home-about" aria-labelledby="approche-titre">
-    <div class="home-container home-about-grid">
-      <div class="home-about-title">
-        <h2 id="approche-titre">
-          Une approche
-          <br />
-          <span>intégrative</span>
-        </h2>
-        <p class="home-signature">
-          {b.fullName}
-          <span>{b.title}</span>
-        </p>
-      </div>
-      <div class="home-about-copy">
-        <p>
-          En psychothérapie, je ne m’en tiens pas à une seule méthode : je m’appuie sur plusieurs
-          approches et j’adapte l’accompagnement à votre situation, dans un système qui vous est
-          propre et unique.
-        </p>
-        <p>
-          Quel que soit votre besoin, je suis à votre écoute, sans jugement. Ensemble, nous
-          explorons ce que vous traversez, en tenant compte de votre histoire et du lien entre votre
-          esprit et votre corps.
-        </p>
-        {copy.data.introduction && <p>{copy.data.introduction}</p>}
-        <a class="home-text-link" href="/approche-integrative/">
-          Découvrir l’approche intégrative <ArrowRight size={18} aria-hidden="true" />
+      <nav class="home-entries" aria-label="Vous venez">
+        <a class="home-entry" href="#accompagnements">
+          <span>
+            <strong>Pour moi</strong>
+            Un accompagnement individuel pour adultes et grands adolescents, en français ou en anglais.
+          </span>
+          <ArrowRight size={22} stroke-width={1.5} aria-hidden="true" />
         </a>
-        <div class="home-approach-links" aria-label="Les approches sur lesquelles je m’appuie">
-          {approaches.map((approach) => (
-            <a href={`/approche-integrative/#${approach.anchor}`}>
-              {approach.label}
-              <ArrowRight size={15} aria-hidden="true" />
-            </a>
-          ))}
+        {companyOffer && (
+          <a class="home-entry" href="#entreprises">
+            <span>
+              <strong>Pour mon entreprise</strong>
+              Retour après un burn-out, co-développement, prévention et formation.
+            </span>
+            <ArrowRight size={22} stroke-width={1.5} aria-hidden="true" />
+          </a>
+        )}
+      </nav>
+    </div>
+    <section id="modalites" class="home-consultation" aria-labelledby="consultation-titre">
+      <h2 id="consultation-titre" class="home-consultation-title">Consulter en individuel</h2>
+      <fieldset class="home-mode-selector">
+        <legend>Où souhaitez-vous consulter ?</legend>
+        <div class="home-mode-options">
+          <label class="home-mode-choice">
+            <input
+              id="mode-cabinet"
+              type="radio"
+              name="consultation-mode"
+              value="cabinet"
+              checked
+            />
+            <span>
+              <MapPin size={17} aria-hidden="true" />
+              Au cabinet
+            </span>
+          </label>
+          <label class="home-mode-choice">
+            <input id="mode-visio" type="radio" name="consultation-mode" value="visio" />
+            <span>
+              <Video size={18} aria-hidden="true" />
+              En visio
+            </span>
+          </label>
         </div>
-        <a class="home-text-link" href="/a-propos/">
-          Qui suis-je ? <ArrowRight size={18} aria-hidden="true" />
-        </a>
+      </fieldset>
+      <p class="sr-only" aria-live="polite" data-mode-announce></p>
+      <div class="home-mode-information">
+        <div id="cabinet-info">
+          <h3>À Versailles – Le Chesnay</h3>
+          <address>
+            {b.addressLine2}
+            <br />
+            {b.addressLine1}
+            <br />
+            {b.postalCode} {b.city}
+          </address>
+          {client.contact.accessNote && (
+            <p class="home-access">{frenchQuotes(client.contact.accessNote)}</p>
+          )}
+          {cabinetDays && <p class="home-days">Au cabinet {cabinetDays}.</p>}
+        </div>
+        <div id="visio-info">
+          <h3>En visioconférence</h3>
+          <p>Un accompagnement à distance, avec le même cadre d’écoute qu’au cabinet.</p>
+          {visioOnlyDays && (
+            <p class="home-days">
+              {visioOnlyDays.charAt(0).toUpperCase() + visioOnlyDays.slice(1)} : en visio uniquement.
+            </p>
+          )}
+          <p class="home-access">
+            Les modalités de connexion sont à convenir lors de la prise de rendez-vous.
+          </p>
+        </div>
       </div>
-    </div>
+      {consultation && (
+        <div class="home-session-facts">
+          <span>{consultation.name}</span>
+          <span>
+            {consultation.durationMinutes} min <span aria-hidden="true">/</span>{" "}
+            {consultation.price} €
+          </span>
+        </div>
+      )}
+      {reducedRateNote && <p class="home-rate-note">{reducedRateNote}</p>}
+      <a class="home-button" href={bookingHref} {...bookingAttributes}>
+        {bookingLabel} <ArrowRight size={19} aria-hidden="true" />
+      </a>
+      <p class="home-availability">{client.practice.waitingListNote}</p>
+      {companyOffer && (
+        <a class="home-consultation-company" href="/contact/#entreprise">
+          Pour une entreprise : demander une proposition d’intervention
+          <ArrowRight size={17} aria-hidden="true" />
+        </a>
+      )}
+    </section>
   </section>
 
   <section
@@ -114,101 +255,94 @@ const approaches = [
   </section>
 
   {companyOffer && (
-    <section
-      id="entreprises"
-      class="home-container home-concerns"
-      aria-labelledby="entreprises-titre"
-    >
-      <div class="home-section-intro">
-        <h2 id="entreprises-titre">Pour les entreprises</h2>
-        <p>
-          Titulaire d’un DESS de psychologie du travail, j’interviens auprès des entreprises pour
-          prévenir la souffrance au travail et accompagner leurs équipes.
-        </p>
-      </div>
-      <div class="home-concern-list">
-        <a class="home-concern" href={companyOffer.href}>
+    <section id="entreprises" class="home-business" aria-labelledby="entreprises-titre">
+      <div class="home-container home-band-inner">
+        <div class="home-band-head">
           <div>
-            <h3>{companyOffer.entry.data.title}</h3>
-            <p>{companyOffer.entry.data.summary}</p>
+            <h2 id="entreprises-titre">Pour les entreprises</h2>
+            <p class="home-band-lead">
+              Diplômée en psychologie du travail (DESS, niveau master), j’interviens auprès des entreprises
+              pour prévenir la souffrance au travail et accompagner leurs équipes.
+            </p>
           </div>
-          <ArrowRight size={22} stroke-width={1.5} aria-hidden="true" />
-        </a>
+          <div class="home-business-aside">
+            {workExperience && (
+              <p class="home-business-fact">
+                <strong>
+                  {workExperience.role} à la {workExperience.organization}{" "}
+                  <span>({workExperience.period})</span>
+                </strong>{" "}
+                : retours au poste après un burn-out,
+                évaluation des risques psychosociaux, formation de tuteurs.
+              </p>
+            )}
+            <p>
+              Un premier échange pour comprendre votre situation, puis une proposition
+              d’intervention et un devis adaptés.
+            </p>
+            <div class="home-business-actions">
+              <a class="home-button home-button-light" href="/contact/#entreprise">
+                Demander une proposition d’intervention <ArrowRight size={19} aria-hidden="true" />
+              </a>
+              <a class="home-text-link" href={companyOffer.href}>
+                Les interventions en détail <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+        <ul class="home-business-list">
+          {companyServices.map((service) => (
+            <li>
+              <h3>{service.title}</h3>
+              <p>{service.text}</p>
+            </li>
+          ))}
+        </ul>
+        {individualWorkOffer && (
+          <p class="home-business-frontier">
+            Vous êtes salarié et en difficulté dans votre travail ? Un accompagnement individuel
+            existe aussi :{" "}
+            <a href={individualWorkOffer.href}>{individualWorkOffer.entry.data.title}</a>.
+          </p>
+        )}
       </div>
     </section>
   )}
 
-  <section
-    id="modalites"
-    class="home-container home-concerns home-practical"
-    aria-labelledby="consultation-titre"
-  >
-    <div class="home-section-intro">
-      <h2 id="consultation-titre">Modalités de consultation</h2>
-      <p>
-        Pour les adultes et les grands adolescents (à partir du lycée), en français ou en anglais,
-        au cabinet ou en visioconférence.
-      </p>
-    </div>
-    <div class="home-consultation">
-      <fieldset class="home-mode-selector">
-        <legend>Où souhaitez-vous consulter ?</legend>
-        <div class="home-mode-options">
-          <label class="home-mode-choice">
-            <input
-              id="mode-cabinet"
-              type="radio"
-              name="consultation-mode"
-              value="cabinet"
-              checked
-            />
-            <span>
-              <MapPin size={17} aria-hidden="true" />
-              Au cabinet
-            </span>
-          </label>
-          <label class="home-mode-choice">
-            <input id="mode-visio" type="radio" name="consultation-mode" value="visio" />
-            <span>
-              <Video size={18} aria-hidden="true" />
-              En visio
-            </span>
-          </label>
-        </div>
-      </fieldset>
-      <div class="home-mode-information" aria-live="polite" aria-atomic="true">
-        <div id="cabinet-info">
-          <h3>À Versailles – Le Chesnay</h3>
-          <address>
-            {b.addressLine2}
-            <br />
-            {b.addressLine1}
-            <br />
-            {b.postalCode} {b.city}
-          </address>
-          <p class="home-access">{client.contact.accessNote}</p>
-        </div>
-        <div id="visio-info">
-          <h3>En visioconférence</h3>
-          <p>Un accompagnement à distance, avec le même cadre d’écoute qu’au cabinet.</p>
-          <p class="home-access">
-            Les modalités de connexion sont à convenir lors de la prise de rendez-vous.
+  <section id="approche" class="home-about" aria-labelledby="approche-titre">
+    <div class="home-container home-band-inner">
+      <div class="home-band-head">
+        <h2 id="approche-titre">
+          Une approche{" "}
+          <br />
+          <span>intégrative</span>
+        </h2>
+        <div class="home-about-copy">
+          <p>
+            En psychothérapie, je ne m’en tiens pas à une seule méthode : je m’appuie sur plusieurs
+            approches et j’adapte l’accompagnement à votre situation, dans un système qui vous est
+            propre et unique.
           </p>
+          {copy.data.introduction && <p>{copy.data.introduction}</p>}
+          <div class="home-about-links">
+            <a class="home-text-link" href="/approche-integrative/">
+              Découvrir l’approche intégrative <ArrowRight size={18} aria-hidden="true" />
+            </a>
+            <a class="home-text-link" href="/a-propos/">
+              Qui suis-je ? <ArrowRight size={18} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
-      {consultation && (
-        <div class="home-session-facts">
-          <span>{consultation.name}</span>
-          <span>
-            {consultation.durationMinutes} min <span aria-hidden="true">/</span>{" "}
-            {consultation.price} €
-          </span>
-        </div>
-      )}
-      <a class="home-consultation-link" href={bookingHref} {...bookingAttributes}>
-        Convenir d’un rendez-vous <ArrowRight size={20} aria-hidden="true" />
-      </a>
-      <p class="home-availability">{client.practice.waitingListNote}</p>
+      <h3 class="home-approach-heading">Les approches sur lesquelles je m’appuie</h3>
+      <dl class="home-approach-list">
+        {approaches.map((approach) => (
+          <div>
+            <dt>{approach.label}</dt>
+            <dd>{approach.gloss}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
   </section>
 
@@ -220,15 +354,24 @@ const approaches = [
         Une autre question ? Écrivez-moi <ArrowRight size={18} aria-hidden="true" />
       </a>
     </div>
-    <div class="home-faq-list">
-      {questions.map((question) => (
-        <details>
-          <summary>
-            {question.question}
-            <ChevronDown size={19} aria-hidden="true" />
-          </summary>
-          <p>{question.answer}</p>
-        </details>
+    <div class="home-faq-groups">
+      {faqGroups.map((group) => (
+        <div
+          class="home-faq-list"
+          role={faqGroups.length > 1 ? "group" : undefined}
+          aria-labelledby={faqGroups.length > 1 ? group.id : undefined}
+        >
+          {faqGroups.length > 1 && <h3 id={group.id}>{group.title}</h3>}
+          {group.items.map((question) => (
+            <details>
+              <summary>
+                {question.question}
+                <ChevronDown size={19} aria-hidden="true" />
+              </summary>
+              <p>{question.answer}</p>
+            </details>
+          ))}
+        </div>
       ))}
     </div>
   </section>
@@ -237,3 +380,20 @@ const approaches = [
   </div>
   <AppointmentCallout class="home-container" />
 </main>
+
+<script>
+  /* Les deux volets restent superposés (hauteur stable) ; on annonce le volet devenu actif. */
+  const announcer = document.querySelector<HTMLElement>("[data-mode-announce]");
+  document.querySelectorAll<HTMLInputElement>('input[name="consultation-mode"]').forEach((input) => {
+    input.addEventListener("change", () => {
+      const panel = document.getElementById(`${input.value}-info`);
+      if (!announcer || !panel) return;
+      announcer.textContent = Array.from(panel.children as HTMLCollectionOf<HTMLElement>, (child) =>
+        child.innerText.replace(/\s+/g, " ").trim(),
+      )
+        .filter(Boolean)
+        .join(". ")
+        .replace(/([.:!?])\./g, "$1");
+    });
+  });
+</script>

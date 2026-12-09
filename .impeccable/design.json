@@ -1,40 +1,178 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-28T14:56:48.075512+00:00",
+  "generatedAt": "2026-12-09T11:55:36.906247+00:00",
   "title": "Design System: Charlotte Lahaussois",
   "extensions": {
     "colorMeta": {
-      "primary": {
-        "role": "primary",
-        "displayName": "Muted teal"
-      },
-      "deep": {
-        "role": "primary",
-        "displayName": "Deep blue-green"
-      },
-      "linen": {
-        "role": "secondary",
-        "displayName": "Soft linen"
-      },
-      "mint": {
-        "role": "secondary",
-        "displayName": "Muted mint"
-      },
       "bg": {
         "role": "neutral",
-        "displayName": "Mist"
+        "displayName": "Mist",
+        "canonical": "#f7f8fa",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#414243",
+          "#606163",
+          "#818284",
+          "#a4a5a6",
+          "#c8c9ca",
+          "#eeeeef"
+        ]
       },
       "fg": {
         "role": "neutral",
-        "displayName": "Blue-grey ink"
+        "displayName": "Blue-grey ink",
+        "canonical": "#243f4a",
+        "tonalRamp": [
+          "#040d11",
+          "#18282e",
+          "#31454e",
+          "#4c6671",
+          "#6c8793",
+          "#92a9b3",
+          "#b9cdd5",
+          "#e2f1f8"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Muted teal",
+        "canonical": "#2e5654",
+        "tonalRamp": [
+          "#010e0d",
+          "#132a28",
+          "#2b4847",
+          "#446967",
+          "#658b88",
+          "#8cadaa",
+          "#b5d0ce",
+          "#def4f2"
+        ]
+      },
+      "primary-fg": {
+        "role": "primary",
+        "displayName": "White",
+        "canonical": "#ffffff"
+      },
+      "button": {
+        "role": "primary",
+        "displayName": "Action teal",
+        "canonical": "#267a6d",
+        "tonalRamp": [
+          "#00110c",
+          "#002e26",
+          "#004e44",
+          "#117164",
+          "#3e9385",
+          "#71b4a7",
+          "#a0d6cb",
+          "#cff9f0"
+        ]
+      },
+      "button-hover": {
+        "role": "primary",
+        "displayName": "Deep action teal",
+        "canonical": "#1f6459",
+        "tonalRamp": [
+          "#00100c",
+          "#002d27",
+          "#124c44",
+          "#296e64",
+          "#4d9085",
+          "#7ab2a8",
+          "#a7d4cb",
+          "#d4f7f0"
+        ]
+      },
+      "accent": {
+        "role": "neutral",
+        "displayName": "Cool wash",
+        "canonical": "#eef0f5",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242527",
+          "#414245",
+          "#606165",
+          "#818286",
+          "#a3a5a9",
+          "#c8c9cc",
+          "#edeef1"
+        ]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Slate"
+        "displayName": "Slate",
+        "canonical": "#53656f",
+        "tonalRamp": [
+          "#060c10",
+          "#1d272c",
+          "#37444b",
+          "#53646d",
+          "#74858f",
+          "#99a8b0",
+          "#bfcbd3",
+          "#e6f0f6"
+        ]
+      },
+      "linen": {
+        "role": "secondary",
+        "displayName": "Soft linen",
+        "canonical": "#efe7dc",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28241f",
+          "#46413a",
+          "#676057",
+          "#888178",
+          "#aaa49c",
+          "#cdc8c1",
+          "#f2eee8"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Muted mint",
+        "canonical": "#c4dcda",
+        "tonalRamp": [
+          "#060d0c",
+          "#1c2827",
+          "#364644",
+          "#526664",
+          "#738786",
+          "#97a9a8",
+          "#becdcb",
+          "#e5f1f0"
+        ]
       },
       "rule": {
         "role": "neutral",
-        "displayName": "Quiet rule"
+        "displayName": "Quiet rule",
+        "canonical": "#cbd3d8",
+        "tonalRamp": [
+          "#090c0d",
+          "#222628",
+          "#3e4346",
+          "#5c6266",
+          "#7d8388",
+          "#a0a6aa",
+          "#c5cacd",
+          "#ebeff2"
+        ]
+      },
+      "deep": {
+        "role": "primary",
+        "displayName": "Deep blue-green",
+        "canonical": "#213f45",
+        "tonalRamp": [
+          "#030d10",
+          "#17282c",
+          "#30464b",
+          "#4a676d",
+          "#6b888e",
+          "#91aab0",
+          "#b8ced2",
+          "#e1f2f6"
+        ]
       }
     },
     "typographyMeta": {
@@ -239,20 +377,20 @@
       "refersTo": "button-primary",
       "description": "Filled action with a restrained background state change.",
       "html": "<button class=\"ds-button\">Prendre rendez-vous <svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"M5 12h14m-6-6 6 6-6 6\"/></svg></button>",
-      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:1.5rem;min-height:56px;padding:1rem 1.5rem;border:0;border-radius:.5rem;background:var(--color-primary);color:var(--color-primary-fg);font-family:var(--font-sans);font-size:.875rem;line-height:1.4;font-weight:600;cursor:pointer;transition:background-color var(--duration-state) var(--ease-out)}.ds-button:hover{background:var(--color-deep)}.ds-button:focus-visible{outline:3px solid var(--color-primary);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-button{transition:none}}"
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:1.5rem;min-height:56px;padding:1rem 1.5rem;border:0;border-radius:.5rem;background:var(--color-button);color:var(--color-primary-fg);font-family:var(--font-sans);font-size:.9375rem;line-height:1.4;font-weight:600;cursor:pointer;transition:background-color var(--duration-state) var(--ease-out)}.ds-button:hover{background:var(--color-button-hover)}.ds-button:focus-visible{outline:3px solid var(--color-primary);outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-button{transition:none}}"
     },
     {
       "name": "Text link",
       "kind": "custom",
       "description": "Underlined on hover with a visible keyboard outline.",
-      "html": "<a class=\"ds-link\" href=\"#accompagnement\">D?couvrir l?accompagnement</a>",
+      "html": "<a class=\"ds-link\" href=\"#accompagnement\">Découvrir l’accompagnement</a>",
       "css": ".ds-link{display:inline-flex;align-items:center;gap:.75rem;min-height:44px;color:var(--color-fg);font-family:var(--font-sans);font-size:.875rem;font-weight:600;text-decoration:none;text-underline-offset:.25em}.ds-link:hover{text-decoration:underline}.ds-link:focus-visible{outline:3px solid var(--color-primary);outline-offset:5px}"
     },
     {
       "name": "Disclosure row",
       "kind": "custom",
       "description": "Native disclosure, a fine boundary and an immediate open state.",
-      "html": "<details class=\"ds-faq\"><summary>Une question pratique <svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></summary><p>Un texte de r?ponse clair et lisible.</p></details>",
+      "html": "<details class=\"ds-faq\"><summary>Une question pratique <svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></summary><p>Un texte de réponse clair et lisible.</p></details>",
       "css": ".ds-faq{font-family:var(--font-sans);color:var(--color-fg);border-block:1px solid var(--color-rule)}.ds-faq summary{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;list-style:none;cursor:pointer;padding-block:1.375rem;font-size:.9375rem;font-weight:500}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary:hover{color:var(--color-primary)}.ds-faq summary:focus-visible{outline:3px solid var(--color-primary);outline-offset:5px}.ds-faq[open] summary>svg{rotate:180deg}.ds-faq p{max-width:65ch;padding:0 2rem 1.5rem 0;color:var(--color-muted);font-size:.875rem;line-height:1.9}"
     },
     {
@@ -274,38 +412,39 @@
   ],
   "narrative": {
     "northStar": "Les perspectives",
-    "overview": "A professional, modern and calm world with open space, confident sans-serif typography and gently tinted surfaces. Dynamism comes from scale, contrasting grounds and useful state changes. Flat surfaces, fine rules and restrained corners support an attentive visual voice.",
+    "overview": "A professional, modern and calm world with open space, confident sans-serif typography and gently tinted surfaces. Its dynamism comes from changes in scale, alternating light and dark grounds, and useful state changes rather than decorative activity.\n\nThe material remains flat and precise: blue-grey ink, fine rules, restrained corners and clear controls. The visual voice supports an attentive, nonjudgmental tone without becoming ornamental.",
     "keyCharacteristics": [
-      "Large medium-weight headings",
-      "Linen and mint grounds with blue-grey ink",
-      "Functional motion and visible keyboard states"
+      "Large, lightly weighted headings with generous breathing room.",
+      "Linen and mint surfaces balanced by deep blue-green ink.",
+      "Quiet, functional motion and visible keyboard states."
     ],
     "rules": [
       {
         "name": "The Ground-and-Ink Rule",
-        "body": "Keep prose on contrasting grounds and retain the filled teal primary action.",
+        "body": "Keep prose on clearly contrasting grounds; muted colors carry supporting information, while the primary action retains a filled teal treatment.",
         "section": "colors"
       },
       {
         "name": "The One-Family Rule",
-        "body": "Use Manrope; establish hierarchy through scale, weight, spacing and contrast.",
+        "body": "Use Manrope across display, prose and controls; hierarchy comes from scale, weight, spacing and contrast.",
         "section": "typography"
       },
       {
         "name": "The Tonal Depth Rule",
-        "body": "Separate regions through ground, spacing and rules before adding elevation.",
+        "body": "Establish separation through ground, spacing and rules before introducing elevation.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do reuse the normative frontmatter and source stylesheet.",
-      "Do preserve keyboard behavior and focus.",
-      "Do honor reduced-motion preferences."
+      "Do reuse the normative frontmatter tokens and the source stylesheet when extending this world.",
+      "Do preserve visible focus and native keyboard behavior for interactive controls.",
+      "Do keep motion tied to state and honor reduced-motion preferences.",
+      "Do let large headings, open space and tonal surfaces establish hierarchy."
     ],
     "donts": [
-      "Do not substitute an unrelated display family.",
-      "Do not add routine shadows or hover lifts to existing flat components.",
-      "Do not turn homepage composition into a global template."
+      "Don't replace the established Manrope hierarchy with an unrelated display family.",
+      "Don't add routine shadows or hover lifts to the existing flat components.",
+      "Don't treat the homepage's section sequence or exact composition as a site-wide template; surface strategy belongs in its surface brief."
     ]
   }
 }

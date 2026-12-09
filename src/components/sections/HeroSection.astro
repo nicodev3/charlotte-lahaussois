@@ -8,7 +8,7 @@ import { professionHeroConsultationPrefix } from "../../lib/client/professionCop
 import {
   bookingPrimaryIsExternal,
   resolvedBookingPrimaryHref,
-  SITE_BOOKING_PRIMARY_LABEL,
+  resolvedBookingPrimaryLabel,
 } from "../../lib/client/siteBooking";
 import { SITE_BOOKING_SECONDARY_HREF, SITE_BOOKING_SECONDARY_LABEL } from "../../lib/constants";
 
@@ -21,6 +21,7 @@ const heroConsultPrefix = professionHeroConsultationPrefix(client.profession);
 const heroConsultTagline = `${heroConsultPrefix}${heroConsultationTaglineAfterPour(client.practice)}`;
 const heroEyebrow = heroEyebrowTagline(client);
 const bookingHref = resolvedBookingPrimaryHref(client);
+const bookingLabel = resolvedBookingPrimaryLabel(client);
 const bookingExternal = bookingPrimaryIsExternal(bookingHref);
 ---
 
@@ -45,7 +46,7 @@ const bookingExternal = bookingPrimaryIsExternal(bookingHref);
         {...(bookingExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
         <CalendarDays class="size-4 shrink-0" size={16} aria-hidden="true" />
-        {SITE_BOOKING_PRIMARY_LABEL}
+        {bookingLabel}
       </a>
       <a href={SITE_BOOKING_SECONDARY_HREF} class="cta-secondary cta-secondary--sm">
         <MessagesSquare class="size-4 shrink-0" size={16} aria-hidden="true" />

@@ -5,9 +5,14 @@ import ContactForm from "../ContactForm.astro";
 import FaqSection from "../FaqSection.astro";
 import { enabledContactHoursRows } from "../../lib/client/contactHours";
 import { client } from "../../lib/client";
+import { getOffers } from "../../lib/offers";
+import { ArrowRight, Copy, Mail, Phone } from "@lucide/astro";
 
 const hasHours = enabledContactHoursRows(client.contact.hours).length > 0;
 const waitingListNote = client.practice.waitingListNote ?? "";
+const [companyOffer] = await getOffers("entreprises");
+const b = client.business;
+const companyMailto = `mailto:${b.email}?subject=${encodeURIComponent("Demande d’intervention en entreprise")}`;
 ---
 
 <section
@@ -31,6 +36,68 @@ const waitingListNote = client.practice.waitingListNote ?? "";
   </section>
 )}
 
+{companyOffer && (
+  <section id="entreprise" class="contact-business" aria-labelledby="entreprise-titre">
+    <div>
+      <h2 id="entreprise-titre">Vous représentez une entreprise</h2>
+      <p>
+        Décrivez en quelques lignes votre contexte et votre besoin : retour d’un salarié après un
+        burn-out, groupe de co-développement, prévention ou formation. Après un premier échange, je
+        vous adresse une proposition d’intervention et un devis.
+      </p>
+      <a class="home-text-link" href={companyOffer.href}>
+        Les interventions en détail <ArrowRight size={18} aria-hidden="true" />
+      </a>
+    </div>
+    <div class="contact-business-actions">
+      <a class="home-button" href={companyMailto}>
+        <Mail size={19} aria-hidden="true" /> Demander une proposition d’intervention
+      </a>
+      <div class="contact-business-email">
+        <p>
+          Si votre messagerie ne s’ouvre pas, écrivez à{" "}
+          <span class="contact-business-address">{b.email}</span>
+        </p>
+        <button type="button" class="contact-business-copy" data-copy-email={b.email} hidden>
+          <Copy size={16} aria-hidden="true" />
+          <span data-copy-label>Copier l’adresse</span>
+        </button>
+        <p class="sr-only" role="status" data-copy-status></p>
+      </div>
+      <a class="contact-business-phone" href={`tel:${b.phone.replace(/\s/g, "")}`}>
+        <Phone size={18} aria-hidden="true" />
+        {b.phone.replace(/\s/g, "").replace(/(\d{2})(?=\d)/g, "$1 ")}
+      </a>
+    </div>
+  </section>
+)}
+
 {client.contact.channels.selected.includes("form") && <ContactForm />}
 
 <FaqSection />
+
+<script>
+  /* Copie de l’adresse : bouton affiché seulement si le presse-papiers est disponible. */
+  const copyButton = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+  const copyStatus = document.querySelector<HTMLElement>("[data-copy-status]");
+  const copyLabel = copyButton?.querySelector<HTMLElement>("[data-copy-label]");
+  if (copyButton && copyLabel && navigator.clipboard && window.isSecureContext) {
+    copyButton.hidden = false;
+    let resetTimer: number | undefined;
+    copyButton.addEventListener("click", async () => {
+      window.clearTimeout(resetTimer);
+      try {
+        await navigator.clipboard.writeText(copyButton.dataset.copyEmail ?? "");
+        copyLabel.textContent = "Adresse copiée";
+        if (copyStatus) copyStatus.textContent = "Adresse e-mail copiée dans le presse-papiers.";
+      } catch {
+        copyLabel.textContent = "Copie impossible : sélectionnez l’adresse";
+        if (copyStatus) copyStatus.textContent = "La copie a échoué. Sélectionnez l’adresse à la main.";
+      }
+      resetTimer = window.setTimeout(() => {
+        copyLabel.textContent = "Copier l’adresse";
+        if (copyStatus) copyStatus.textContent = "";
+      }, 4000);
+    });
+  }
+</script>

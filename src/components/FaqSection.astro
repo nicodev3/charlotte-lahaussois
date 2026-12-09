@@ -8,7 +8,11 @@ interface Props {
 }
 
 const { class: className } = Astro.props;
-const items = resolvedFaqEntries(client.profession, client.contact.bookingUrl);
+const items = resolvedFaqEntries(
+  client.profession,
+  client.contact.bookingUrl,
+  client.pricing.items[0],
+);
 ---
 
 <section class:list={["interior-faq", className]} data-component="panel.faq">

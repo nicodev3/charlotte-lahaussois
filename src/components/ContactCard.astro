@@ -1,9 +1,18 @@
 ---
-import { MessageCircle, CalendarDays, Phone, Mail, ArrowUpRight, MapPin } from "@lucide/astro";
+import {
+  MessageCircle,
+  CalendarDays,
+  Phone,
+  Mail,
+  ArrowUpRight,
+  MapPin,
+  ChevronDown,
+} from "@lucide/astro";
 import { client } from "../lib/client";
 import { businessAddressText, businessStreetLines } from "../lib/client/businessAddress";
 import { resolvedBookingPrimaryHref } from "../lib/client/siteBooking";
 import { resolvedWhatsappHref } from "../lib/client/whatsapp";
+import { frenchQuotes } from "../lib/client/frenchTypography";
 
 interface Props {
   stacked?: boolean;
@@ -13,12 +22,28 @@ const { stacked = false } = Astro.props;
 const b = client.business;
 const channels = new Set(client.contact.channels.selected);
 const accessNote = client.contact.accessNote ?? "";
+/** Sans réservation en ligne, cette carte est la destination des CTA « Demander un rendez-vous ». */
+const isBookingRequest = !client.contact.bookingUrl?.trim();
 ---
 
 <section data-component="contact.card">
   <div class:list={["grid gap-6", !stacked && "md:grid-cols-2"]}>
     <div class="contact-details">
-      <h2>Me contacter</h2>
+      {isBookingRequest ? (
+        <>
+          <h2 id="rendez-vous">Demander un rendez-vous</h2>
+          <p class="contact-request-intro">
+            Appelez-moi ou écrivez-moi : je vous réponds pour convenir ensemble d’un premier
+            rendez-vous.
+          </p>
+          <p class="contact-request-intro">
+            Si je ne peux pas décrocher, laissez un message avec vos coordonnées. Par e-mail,
+            précisez si vous souhaitez consulter au cabinet ou en visio, et vos disponibilités.
+          </p>
+        </>
+      ) : (
+        <h2>Me contacter</h2>
+      )}
       {channels.has("phone") && (
         <a class="contact-channel" href={`tel:${b.phone.replace(/\s/g, "")}`}>
           <>
@@ -86,7 +111,7 @@ const accessNote = client.contact.accessNote ?? "";
             {b.postalCode} {b.city}
           </p>
         </address>
-        {accessNote && <p class="note">{accessNote}</p>}
+        {accessNote && <p class="note">{frenchQuotes(accessNote)}</p>}
         <a
           class="home-text-link"
           href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(businessAddressText(b))}`}
@@ -108,7 +133,7 @@ const accessNote = client.contact.accessNote ?? "";
         aria-controls="cabinet-map"
       >
         Afficher la carte interactive
-        <ArrowUpRight size={17} aria-hidden="true" />
+        <ChevronDown size={17} aria-hidden="true" />
       </button>
       <p class="contact-map-status" role="status"></p>
       <div

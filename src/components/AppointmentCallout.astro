@@ -1,8 +1,13 @@
 ---
 import { ArrowRight, Phone } from "@lucide/astro";
 import { client } from "../lib/client";
-import { resolvedBookingPrimaryHref, bookingPrimaryIsExternal } from "../lib/client/siteBooking";
+import {
+  resolvedBookingPrimaryHref,
+  resolvedBookingPrimaryLabel,
+  bookingPrimaryIsExternal,
+} from "../lib/client/siteBooking";
 const bookingHref = resolvedBookingPrimaryHref(client);
+const bookingLabel = resolvedBookingPrimaryLabel(client);
 const bookingAttributes = bookingPrimaryIsExternal(bookingHref)
   ? { target: "_blank", rel: "noopener noreferrer" }
   : {};
@@ -24,7 +29,7 @@ const { class: className } = Astro.props;
   </div>
   <div class="home-contact-actions">
     <a class="home-button" href={bookingHref} {...bookingAttributes}>
-      Prendre rendez-vous <ArrowRight size={19} aria-hidden="true" />
+      {bookingLabel} <ArrowRight size={19} aria-hidden="true" />
     </a>
     <a class="home-text-link" href={`tel:${phone}`}>
       <Phone size={17} aria-hidden="true" />

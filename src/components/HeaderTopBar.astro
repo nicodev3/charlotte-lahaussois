@@ -5,11 +5,12 @@ import { businessStreetLines } from "../lib/client/businessAddress";
 import {
   bookingPrimaryIsExternal,
   resolvedBookingPrimaryHref,
-  SITE_BOOKING_PRIMARY_LABEL,
+  resolvedBookingPrimaryLabel,
 } from "../lib/client/siteBooking";
 
 const b = client.business;
 const bookingHref = resolvedBookingPrimaryHref(client);
+const bookingLabel = resolvedBookingPrimaryLabel(client);
 const bookingIsExternal = bookingPrimaryIsExternal(bookingHref);
 
 const street = businessStreetLines(b).join(", ");
@@ -44,7 +45,7 @@ const postalCity = `${b.postalCode} ${b.city}`;
         {...(bookingIsExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
         <CalendarDays class="size-4 shrink-0" size={16} aria-hidden="true" />
-        {SITE_BOOKING_PRIMARY_LABEL}
+        {bookingLabel}
       </a>
     </div>
   </div>

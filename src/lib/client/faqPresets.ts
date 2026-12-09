@@ -99,6 +99,8 @@ export function normalizeFaqCustomItems(val: unknown): FaqCustomEntry[] {
 export function resolvedFaqEntries(
   profession: ClientProfession,
   bookingUrl?: string,
+  /** Première prestation tarifée : la réponse « tarif » donne alors le prix au lieu de renvoyer ailleurs. */
+  firstPricing?: { price: number; durationMinutes?: number },
 ): FaqResolvedItem[] {
   return FAQ_PRESETS.map((p) => ({
     id: p.id,
@@ -108,6 +110,8 @@ export function resolvedFaqEntries(
         ? bookingUrl?.trim()
           ? "Vous pouvez prendre rendez-vous via le lien de réservation du site. Vous pouvez aussi me contacter par téléphone ou par e-mail pour préciser votre besoin avant la première séance."
           : "Contactez-moi par téléphone ou par e-mail pour me faire part de votre demande et convenir d’un rendez-vous. Les disponibilités sont à confirmer lors de cet échange."
-        : faqPresetAnswerForProfession(p, profession),
+        : p.id === "sessionPricing" && firstPricing
+          ? `Une séance${firstPricing.durationMinutes ? ` de ${firstPricing.durationMinutes} minutes` : ""} coûte ${firstPricing.price} €. Le détail des tarifs et des moyens de paiement figure sur la page Tarifs, et une facture peut vous être remise pour vos démarches.`
+          : faqPresetAnswerForProfession(p, profession),
   }));
 }

@@ -590,7 +590,7 @@ export function parseClientConfig(raw: unknown): ClientConfig {
     ...parsed,
     seo: {
       ...parsed.seo,
-      siteName: `${parsed.business.fullName} — ${professionSeoCabinetLabel(parsed.profession)} à ${parsed.business.city}`,
+      siteName: `${parsed.business.fullName} — ${parsed.business.title?.trim() || professionSeoCabinetLabel(parsed.profession)} à ${parsed.business.city}`,
     },
   };
 }

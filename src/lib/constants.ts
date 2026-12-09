@@ -29,6 +29,10 @@ export const FORMSPREE_FORM_ID = "mlgpkqvl";
 
 /** Libellés et liens CTA pied de page (stack fixe : RDV externe + contact). */
 export const SITE_BOOKING_PRIMARY_LABEL = "Prendre rendez-vous";
+/** Libellé du CTA quand aucun lien de réservation n'est renseigné : la demande passe par le contact. */
+export const SITE_BOOKING_REQUEST_LABEL = "Demander un rendez-vous";
+/** Ancre de la page contact qui accueille une demande de rendez-vous. */
+export const SITE_BOOKING_REQUEST_HREF = "/contact/#rendez-vous";
 export const SITE_BOOKING_PRIMARY_HREF = "https://www.doctolib.fr/";
 export const SITE_BOOKING_SECONDARY_LABEL = "Me contacter";
 export const SITE_BOOKING_SECONDARY_HREF = "/contact/";

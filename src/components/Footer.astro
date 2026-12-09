@@ -9,7 +9,7 @@ import { businessStreetLines } from "../lib/client/businessAddress";
 import {
   bookingPrimaryIsExternal,
   resolvedBookingPrimaryHref,
-  SITE_BOOKING_PRIMARY_LABEL,
+  resolvedBookingPrimaryLabel,
 } from "../lib/client/siteBooking";
 import { SITE_BOOKING_SECONDARY_HREF, SITE_BOOKING_SECONDARY_LABEL } from "../lib/constants";
 
@@ -17,6 +17,7 @@ const b = client.business;
 const license = client.credentials.license;
 const registrationLabel = license.registrationLabel === "rpps" ? "RPPS" : "ADELI";
 const bookingHref = resolvedBookingPrimaryHref(client);
+const bookingLabel = resolvedBookingPrimaryLabel(client);
 const bookingExternal = bookingPrimaryIsExternal(bookingHref);
 
 const { main, practices } = await getSiteNavigation();
@@ -39,7 +40,7 @@ const deontologie = professionDeontologieFooterLink(client.profession);
       <address class="space-y-1 not-italic" data-component="footer.contact">
         <p class="text-base leading-relaxed">{b.fullName}</p>
         <p class="text-sm leading-relaxed">
-          {b.title} • {b.city}
+          {b.title} • <span class="whitespace-nowrap">{b.city}</span>
         </p>
         <p class="text-sm leading-relaxed">
           {businessStreetLines(b).map((line) => (
@@ -53,7 +54,7 @@ const deontologie = professionDeontologieFooterLink(client.profession);
         <p class="text-sm leading-relaxed">
           <a class="inline-flex items-center gap-1.5" href={`tel:${b.phone.replace(/\s/g, "")}`}>
             <Phone class="size-4 shrink-0" size={16} aria-hidden="true" />
-            {b.phone}
+            {b.phone.replace(/\s/g, "").replace(/(\d{2})(?=\d)/g, "$1 ")}
           </a>
         </p>
         <p class="text-sm leading-relaxed">
@@ -92,11 +93,13 @@ const deontologie = professionDeontologieFooterLink(client.profession);
           {...(bookingExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         >
           <CalendarDays class="size-4 shrink-0" size={16} aria-hidden="true" />
-          {SITE_BOOKING_PRIMARY_LABEL}
+          {bookingLabel}
         </a>
-        <a class="text-base" href={SITE_BOOKING_SECONDARY_HREF}>
-          {SITE_BOOKING_SECONDARY_LABEL}
-        </a>
+        {bookingExternal && (
+          <a class="text-base" href={SITE_BOOKING_SECONDARY_HREF}>
+            {SITE_BOOKING_SECONDARY_LABEL}
+          </a>
+        )}
       </div>
 
       <div class="flex flex-col gap-3" data-component="footer.sitemap">

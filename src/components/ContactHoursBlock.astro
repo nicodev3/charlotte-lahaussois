@@ -1,19 +1,20 @@
 ---
 import { enabledContactHoursRows } from "../lib/client/contactHours";
 import { client } from "../lib/client";
+import { frenchHoursValue } from "../lib/client/frenchTypography";
 
 const hoursRows = enabledContactHoursRows(client.contact.hours);
 ---
 
 {hoursRows.length > 0 && (
   <div data-component="contact.hours-block">
-    <h2>Horaires</h2>
+    <h2>Jours et horaires de consultation</h2>
     <table>
       <tbody>
         {hoursRows.map((row) => (
           <tr>
             <th scope="row">{row.label}</th>
-            <td>{row.value}</td>
+            <td>{frenchHoursValue(row.value)}</td>
           </tr>
         ))}
       </tbody>

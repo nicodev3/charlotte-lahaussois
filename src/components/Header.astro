@@ -3,11 +3,16 @@ import { ArrowRight, ChevronDown, Menu } from "@lucide/astro";
 import { Image } from "astro:assets";
 import logo from "../assets/logo-charlotte-lahaussois.png";
 import { client } from "../lib/client";
-import { resolvedBookingPrimaryHref, bookingPrimaryIsExternal } from "../lib/client/siteBooking";
+import {
+  resolvedBookingPrimaryHref,
+  resolvedBookingPrimaryLabel,
+  bookingPrimaryIsExternal,
+} from "../lib/client/siteBooking";
 import { getMainNavigation } from "../lib/siteNavigation";
 
 const b = client.business;
 const bookingHref = resolvedBookingPrimaryHref(client);
+const bookingLabel = resolvedBookingPrimaryLabel(client);
 const bookingAttributes = bookingPrimaryIsExternal(bookingHref)
   ? { target: "_blank", rel: "noopener noreferrer" }
   : {};
@@ -64,7 +69,7 @@ const currentState = (link: (typeof links)[number]) =>
         ),
       )}
       <a class="home-button home-button-small" href={bookingHref} {...bookingAttributes}>
-        Prendre rendez-vous <ArrowRight size={17} aria-hidden="true" />
+        {bookingLabel} <ArrowRight size={17} aria-hidden="true" />
       </a>
     </nav>
     <details class="home-menu">
@@ -73,26 +78,12 @@ const currentState = (link: (typeof links)[number]) =>
       </summary>
       <nav aria-label="Navigation mobile">
         {links.map((link) => (
-          <>
-            <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>
-              {link.label}
-            </a>
-            {link.children?.map((child) => (
-              <a
-                class="home-menu-child"
-                href={child.href}
-                aria-current={currentPath === child.href ? "page" : undefined}
-              >
-                {child.label}
-              </a>
-            ))}
-          </>
+          <a href={link.href} aria-current={currentState(link)}>
+            {link.label}
+          </a>
         ))}
-        <a href="/contact/" aria-current={currentPath === "/contact/" ? "page" : undefined}>
-          Contact
-        </a>
         <a class="home-button" href={bookingHref} {...bookingAttributes}>
-          Prendre rendez-vous
+          {bookingLabel}
         </a>
       </nav>
     </details>

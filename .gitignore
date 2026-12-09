@@ -38,6 +38,7 @@ pnpm-debug.log*
 /.impeccable/*
 !/.impeccable/config.json
 !/.impeccable/design.json
+!/.impeccable/design-full.md
 !/.impeccable/surfaces/
 
 # Moteur Impeccable propre à chaque système, récupéré par les lanceurs

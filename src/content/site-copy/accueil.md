@@ -1,4 +1,4 @@
 ---
 chapo: "En psychothérapie, j’ai une approche intégrative, adaptée à chaque personne. Je reçois au cabinet à Versailles – Le Chesnay ou en visio."
-introduction: "Je crois profondément à la liberté et la responsabilité que chacun peut se donner face à un scénario de vie initial, de re-décider dans sa vie personnelle et professionnelle ; et par l’ICV (Intégration du Cycle de la Vie), de reprogrammer neurologiquement les évènements vécus, faire comprendre au corps que l’évènement douloureux est passé."
+introduction: "Je crois profondément que l’on n’est pas condamné à rejouer les mêmes schémas : chacun peut faire de nouveaux choix, dans sa vie personnelle comme professionnelle. Avec le LI-ICV (Intégration du cycle de la vie), j’aide à intégrer des événements vécus, en tenant compte du lien entre l’esprit et le corps."
 ---
