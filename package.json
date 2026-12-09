@@ -27,10 +27,10 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/sitemap": "^3.7.7",
     "@lucide/astro": "^1.7.0",
     "@tailwindcss/vite": "^4.2.1",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "leaflet": "^1.9.4",
     "tailwindcss": "^4.2.1",
     "zod": "^4.0.0"
