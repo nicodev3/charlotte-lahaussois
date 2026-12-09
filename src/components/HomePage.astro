@@ -1,7 +1,7 @@
 ---
 import { ArrowRight, ChevronDown, MapPin, Video } from "@lucide/astro";
 import { client } from "../lib/client";
-import { getSiteNavigation } from "../lib/siteNavigation";
+import { getOffers } from "../lib/offers";
 import { getSiteCopy } from "../lib/siteCopy";
 import { resolvedBookingPrimaryHref, bookingPrimaryIsExternal } from "../lib/client/siteBooking";
 import { resolvedFaqEntries } from "../lib/client/faqPresets";
@@ -14,35 +14,16 @@ const bookingHref = resolvedBookingPrimaryHref(client);
 const bookingAttributes = bookingPrimaryIsExternal(bookingHref)
   ? { target: "_blank", rel: "noopener noreferrer" }
   : {};
-const { practices } = await getSiteNavigation();
 const copy = await getSiteCopy("accueil");
 const consultation = client.pricing.items[0];
 const questions = resolvedFaqEntries(client.profession, client.contact.bookingUrl);
-const workAudiences = [
-  {
-    title: "Pour les entreprises",
-    text: "Contactez-moi pour échanger sur vos besoins.",
-    href: "/contact/",
-  },
-  {
-    title: "Pour les personnes",
-    text: "Souffrance au travail, épuisement professionnel, burn-out ou reconversion.",
-    href: "/pourquoi-consulter/",
-  },
-];
-const concerns = [
-  {
-    title: "Traumatismes, deuils et attachement",
-    text: "Événement traumatique, deuil, violences ou difficultés d’attachement.",
-  },
-  {
-    title: "Relations et estime de soi",
-    text: "Difficultés relationnelles ou familiales, isolement et estime de soi.",
-  },
-  {
-    title: "Troubles dépressifs et identité",
-    text: "Troubles dépressifs, questionnement identitaire et recherche de repères.",
-  },
+const particulierOffers = await getOffers("particuliers");
+const [companyOffer] = await getOffers("entreprises");
+const approaches = [
+  { label: "Attachement", anchor: "attachement" },
+  { label: "Analyse transactionnelle", anchor: "analyse-transactionnelle" },
+  { label: "Bioénergie", anchor: "bioénergie" },
+  { label: "Gestalt-thérapie", anchor: "gestalt-thérapie" },
 ];
 ---
 
@@ -86,39 +67,45 @@ const concerns = [
           esprit et votre corps.
         </p>
         {copy.data.introduction && <p>{copy.data.introduction}</p>}
-        <a class="home-text-link" href="/a-propos/">
-          Découvrir mon parcours et mon approche <ArrowRight size={18} aria-hidden="true" />
+        <a class="home-text-link" href="/approche-integrative/">
+          Découvrir l’approche intégrative <ArrowRight size={18} aria-hidden="true" />
         </a>
-        <div class="home-approach-links" aria-label="Les approches proposées">
-          {practices.map((practice) => (
-            <a href={practice.href}>
-              {practice.label}
+        <div class="home-approach-links" aria-label="Les approches sur lesquelles je m’appuie">
+          {approaches.map((approach) => (
+            <a href={`/approche-integrative/#${approach.anchor}`}>
+              {approach.label}
               <ArrowRight size={15} aria-hidden="true" />
             </a>
           ))}
         </div>
+        <a class="home-text-link" href="/a-propos/">
+          Qui suis-je ? <ArrowRight size={18} aria-hidden="true" />
+        </a>
       </div>
     </div>
   </section>
 
   <section
-    id="psychologie-du-travail"
+    id="accompagnements"
     class="home-container home-concerns"
-    aria-labelledby="travail-titre"
+    aria-labelledby="accompagnements-titre"
   >
     <div class="home-section-intro">
-      <h2 id="travail-titre">Psychologie du travail</h2>
+      <h2 id="accompagnements-titre">Mes accompagnements</h2>
       <p>
-        Titulaire d’un DESS de psychologie du travail, j’interviens auprès des entreprises et des
-        personnes en difficulté dans leur vie professionnelle.
+        Un événement, une période difficile, un sentiment qui s’installe. Vous pouvez venir avec vos
+        questions, même si les mots ne sont pas encore là.
       </p>
+      <a class="home-text-link" href="/accompagnements/">
+        Tous les accompagnements <ArrowRight size={18} aria-hidden="true" />
+      </a>
     </div>
     <div class="home-concern-list">
-      {workAudiences.map((audience) => (
-        <a class="home-concern" href={audience.href}>
+      {particulierOffers.map((offer) => (
+        <a class="home-concern" href={offer.href}>
           <div>
-            <h3>{audience.title}</h3>
-            <p>{audience.text}</p>
+            <h3>{offer.entry.data.title}</h3>
+            <p>{offer.entry.data.summary}</p>
           </div>
           <ArrowRight size={22} stroke-width={1.5} aria-hidden="true" />
         </a>
@@ -126,29 +113,30 @@ const concerns = [
     </div>
   </section>
 
-  <section id="accompagnement" class="home-container home-concerns" aria-labelledby="motifs-titre">
-    <div class="home-section-intro">
-      <h2 id="motifs-titre">Pourquoi consulter ?</h2>
-      <p>
-        Un événement, une période difficile, un sentiment qui s’installe. Vous pouvez venir avec vos
-        questions, même si les mots ne sont pas encore là.
-      </p>
-      <a class="home-text-link" href="/pourquoi-consulter/">
-        Les motifs de consultation <ArrowRight size={18} aria-hidden="true" />
-      </a>
-    </div>
-    <div class="home-concern-list">
-      {concerns.map((concern) => (
-        <a class="home-concern" href="/pourquoi-consulter/">
+  {companyOffer && (
+    <section
+      id="entreprises"
+      class="home-container home-concerns"
+      aria-labelledby="entreprises-titre"
+    >
+      <div class="home-section-intro">
+        <h2 id="entreprises-titre">Pour les entreprises</h2>
+        <p>
+          Titulaire d’un DESS de psychologie du travail, j’interviens auprès des entreprises pour
+          prévenir la souffrance au travail et accompagner leurs équipes.
+        </p>
+      </div>
+      <div class="home-concern-list">
+        <a class="home-concern" href={companyOffer.href}>
           <div>
-            <h3>{concern.title}</h3>
-            <p>{concern.text}</p>
+            <h3>{companyOffer.entry.data.title}</h3>
+            <p>{companyOffer.entry.data.summary}</p>
           </div>
           <ArrowRight size={22} stroke-width={1.5} aria-hidden="true" />
         </a>
-      ))}
-    </div>
-  </section>
+      </div>
+    </section>
+  )}
 
   <section
     id="modalites"

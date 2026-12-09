@@ -1,6 +1,6 @@
 ---
 export const pageNav = {
-  navLabel: "À propos",
+  navLabel: "Qui suis-je",
   navOrder: 20,
 };
 
@@ -10,8 +10,8 @@ import { client } from "../lib/client";
 ---
 
 <StandardPageLayout
-  title="À propos"
-  description={`Découvrez mon parcours et ma pratique à ${client.business.city}.`}
+  title="Qui suis-je"
+  description={`${client.business.fullName}, psychologue du travail et psychothérapeute à ${client.business.city} : parcours, formations et vision de l’accompagnement.`}
   hidePageHeader
 >
   <AboutPageContent />

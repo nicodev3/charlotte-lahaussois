@@ -1,0 +1,100 @@
+---
+import { render } from "astro:content";
+import { ArrowRight, Mail, Phone } from "@lucide/astro";
+import StandardPageLayout from "../../layouts/StandardPageLayout.astro";
+import { client } from "../../lib/client";
+import { ACCOMPANIMENTS_HREF, getOffer, getOffers, type OfferId } from "../../lib/offers";
+
+interface Props {
+  id: OfferId;
+}
+
+const offer = await getOffer(Astro.props.id);
+const { Content } = await render(offer.entry);
+const isCompanyOffer = offer.audience === "entreprises";
+const particulierOffers = await getOffers("particuliers");
+const b = client.business;
+const phone = b.phone.replace(/\s/g, "");
+---
+
+<StandardPageLayout
+  title={offer.entry.data.title}
+  description={offer.entry.data.description}
+  intro={offer.entry.data.summary}
+  breadcrumbParent={
+    isCompanyOffer ? undefined : { href: ACCOMPANIMENTS_HREF, label: "Accompagnements" }
+  }
+  showAppointment={!isCompanyOffer}
+>
+  <div class="practice-layout">
+    <article class="content-rich" data-component="content.offer-page">
+      <Content />
+    </article>
+
+    {isCompanyOffer ? (
+      <aside class="practice-navigation" aria-labelledby="offer-aside-title">
+        <h2 id="offer-aside-title">Parlons de votre projet</h2>
+        <p class="offer-aside-text">
+          Un premier échange permet de cerner vos besoins avant de vous proposer une intervention
+          sur mesure.
+        </p>
+        <nav aria-label="Contacter Charlotte Lahaussois">
+          <a href={`tel:${phone}`}>
+            {b.phone}
+            <Phone size={17} aria-hidden="true" />
+          </a>
+          <a href={`mailto:${b.email}`}>
+            Écrire un e-mail
+            <Mail size={17} aria-hidden="true" />
+          </a>
+          <a href="/contact/">
+            Formulaire de contact
+            <ArrowRight size={17} aria-hidden="true" />
+          </a>
+        </nav>
+        <a class="home-text-link" href="/a-propos/">
+          Qui suis-je ?
+          <ArrowRight size={17} aria-hidden="true" />
+        </a>
+      </aside>
+    ) : (
+      <aside class="practice-navigation" aria-labelledby="offer-aside-title">
+        <h2 id="offer-aside-title">Mes accompagnements</h2>
+        <nav aria-label="Autres accompagnements">
+          {particulierOffers.map((item) => (
+            <a href={item.href} aria-current={item.id === offer.id ? "page" : undefined}>
+              {item.navLabel}
+              <ArrowRight size={17} aria-hidden="true" />
+            </a>
+          ))}
+        </nav>
+        <a class="home-text-link" href="/a-propos/">
+          Qui suis-je ?
+          <ArrowRight size={17} aria-hidden="true" />
+        </a>
+      </aside>
+    )}
+  </div>
+
+  {isCompanyOffer && (
+    <section class="home-contact" aria-labelledby="entreprise-contact-titre">
+      <div>
+        <h2 id="entreprise-contact-titre">Un projet pour vos équipes ?</h2>
+        <p>
+          Décrivez-moi votre contexte et vos besoins :
+          <br />
+          je reviens vers vous avec une proposition et un devis.
+        </p>
+      </div>
+      <div class="home-contact-actions">
+        <a class="home-button" href="/contact/">
+          Demander un devis <ArrowRight size={19} aria-hidden="true" />
+        </a>
+        <a class="home-text-link" href={`tel:${phone}`}>
+          <Phone size={17} aria-hidden="true" />
+          {b.phone}
+        </a>
+      </div>
+    </section>
+  )}
+</StandardPageLayout>

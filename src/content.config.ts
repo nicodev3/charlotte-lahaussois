@@ -20,6 +20,17 @@ const practicePages = defineCollection({
   schema: markdownPageSchema,
 });
 
+/** Pages d’accompagnement (particuliers et entreprises) : structure dans `src/lib/offers.ts`. */
+const offers = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/offres" }),
+  schema: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    /** Texte court des cartes (accueil, page Accompagnements). */
+    summary: z.string().min(1),
+  }),
+});
+
 const siteCopy = defineCollection({
   loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/site-copy" }),
   schema: z.object({
@@ -38,4 +49,4 @@ const siteCopy = defineCollection({
   }),
 });
 
-export const collections = { pages, practicePages, siteCopy };
+export const collections = { pages, practicePages, offers, siteCopy };

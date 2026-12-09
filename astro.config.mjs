@@ -10,6 +10,10 @@ import { NON_INDEXABLE_PATHS } from "./src/lib/nonIndexablePaths.mjs";
 export default defineConfig({
   site: client.seo.baseUrl,
   trailingSlash: "always",
+  /** Anciennes URL (doublées dans public/_redirects pour un vrai 301 en production). */
+  redirects: {
+    "/pourquoi-consulter/": "/accompagnements/",
+  },
   integrations: [
     sitemap({
       filter: (page) => !NON_INDEXABLE_PATHS.some((path) => page.includes(path)),

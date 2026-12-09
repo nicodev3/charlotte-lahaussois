@@ -1,0 +1,13 @@
+---
+import StandardPageLayout from "../layouts/StandardPageLayout.astro";
+import AccompagnementsPageContent from "../components/pages/AccompagnementsPageContent.astro";
+import { client } from "../lib/client";
+---
+
+<StandardPageLayout
+  title="Accompagnements"
+  description={`Psychothérapie intégrative, psychotraumatisme et LI-ICV, souffrance au travail : les accompagnements proposés à ${client.business.city} et en visio.`}
+  intro="Je reçois des adultes et des grands adolescents (à partir du lycée), au cabinet à Versailles – Le Chesnay ou en visio, en français ou en anglais."
+>
+  <AccompagnementsPageContent />
+</StandardPageLayout>

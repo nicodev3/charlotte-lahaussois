@@ -1,5 +1,6 @@
 import { client } from "../client.ts";
 import { REGISTERED_PRACTICE_PAGES, practicePageContentId } from "../practicePageRegistry.ts";
+import { OFFERS } from "../offerRegistry.ts";
 import { isGithubRepoConfigured, resolveGithubBranch, resolveGithubRepo } from "./githubRepo.ts";
 
 type DecapField = Record<string, unknown>;
@@ -134,6 +135,23 @@ export function getDecapConfig() {
             ],
           },
         ],
+      },
+      {
+        name: "offres",
+        label: "Accompagnements",
+        editor: { preview: false },
+        files: OFFERS.map((offer) => ({
+          name: offer.id,
+          label: offer.navLabel,
+          file: `src/content/offres/${offer.id}.md`,
+          ...CONTENT_MEDIA,
+          fields: [
+            { label: "Titre", name: "title", widget: "string" },
+            { label: "Description (référencement)", name: "description", widget: "text" },
+            { label: "Résumé (cartes)", name: "summary", widget: "text" },
+            { label: "Contenu", name: "body", widget: "markdown" },
+          ],
+        })),
       },
       ...(practicePageFiles.length > 0
         ? [

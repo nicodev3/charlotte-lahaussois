@@ -1,19 +1,23 @@
 ---
-import { ArrowRight, Menu } from "@lucide/astro";
+import { ArrowRight, ChevronDown, Menu } from "@lucide/astro";
 import { client } from "../lib/client";
 import { resolvedBookingPrimaryHref, bookingPrimaryIsExternal } from "../lib/client/siteBooking";
+import { getMainNavigation } from "../lib/siteNavigation";
 
 const b = client.business;
 const bookingHref = resolvedBookingPrimaryHref(client);
 const bookingAttributes = bookingPrimaryIsExternal(bookingHref)
   ? { target: "_blank", rel: "noopener noreferrer" }
   : {};
-const links = [
-  { href: "/pourquoi-consulter/", label: "Pourquoi consulter ?" },
-  { href: "/a-propos/", label: "Mon approche" },
-  { href: "/tarifs/", label: "Tarifs" },
-];
+const links = await getMainNavigation();
 const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
+/** « page » sur le lien courant, « true » sur la rubrique qui contient la page courante. */
+const currentState = (link: (typeof links)[number]) =>
+  currentPath === link.href
+    ? "page"
+    : link.children?.some((child) => child.href === currentPath)
+      ? "true"
+      : undefined;
 ---
 
 <a class="home-skip-link" href="#contenu">
@@ -31,11 +35,32 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
       </span>
     </a>
     <nav class="home-desktop-nav" aria-label="Navigation principale">
-      {links.map((link) => (
-        <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>
-          {link.label}
-        </a>
-      ))}
+      {links.map((link) =>
+        link.children ? (
+          <div class="home-nav-group">
+            <a href={link.href} aria-current={currentState(link)}>
+              {link.label}
+              <ChevronDown size={15} aria-hidden="true" />
+            </a>
+            <ul class="home-nav-submenu">
+              {link.children.map((child) => (
+                <li>
+                  <a
+                    href={child.href}
+                    aria-current={currentPath === child.href ? "page" : undefined}
+                  >
+                    {child.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <a href={link.href} aria-current={currentState(link)}>
+            {link.label}
+          </a>
+        ),
+      )}
       <a class="home-button home-button-small" href={bookingHref} {...bookingAttributes}>
         Prendre rendez-vous <ArrowRight size={17} aria-hidden="true" />
       </a>
@@ -46,9 +71,20 @@ const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
       </summary>
       <nav aria-label="Navigation mobile">
         {links.map((link) => (
-          <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>
-            {link.label}
-          </a>
+          <>
+            <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>
+              {link.label}
+            </a>
+            {link.children?.map((child) => (
+              <a
+                class="home-menu-child"
+                href={child.href}
+                aria-current={currentPath === child.href ? "page" : undefined}
+              >
+                {child.label}
+              </a>
+            ))}
+          </>
         ))}
         <a href="/contact/" aria-current={currentPath === "/contact/" ? "page" : undefined}>
           Contact

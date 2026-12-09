@@ -1,0 +1,44 @@
+---
+import { ArrowRight } from "@lucide/astro";
+import { client } from "../../lib/client";
+import { getOffers } from "../../lib/offers";
+import { getSpecialtyMotifSummary } from "../../lib/client/specialtyMotifSummaries.ts";
+
+const particulierOffers = await getOffers("particuliers");
+const [companyOffer] = await getOffers("entreprises");
+const specialtyLabels = client.practice.specialties;
+---
+
+<section class="home-concern-list offers-list" aria-label="Les accompagnements proposés">
+  {particulierOffers.map((offer) => (
+    <a class="home-concern" href={offer.href}>
+      <div>
+        <h2>{offer.entry.data.title}</h2>
+        <p>{offer.entry.data.summary}</p>
+      </div>
+      <ArrowRight size={22} stroke-width={1.5} aria-hidden="true" />
+    </a>
+  ))}
+</section>
+
+<section class="page-block" data-component="motifs.list" aria-labelledby="motifs-titre">
+  <h2 id="motifs-titre">Motifs de consultation fréquents</h2>
+  <ul>
+    {specialtyLabels.map((label) => (
+      <li data-component="motifs.item">
+        <h3>{label}</h3>
+        <p>{getSpecialtyMotifSummary(label)}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+{companyOffer && (
+  <section class="offers-company" aria-labelledby="entreprises-titre">
+    <h2 id="entreprises-titre">Vous êtes une entreprise ?</h2>
+    <p>{companyOffer.entry.data.summary}</p>
+    <a class="home-text-link" href={companyOffer.href}>
+      Découvrir l’offre aux entreprises <ArrowRight size={18} aria-hidden="true" />
+    </a>
+  </section>
+)}

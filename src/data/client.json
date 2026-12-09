@@ -39,10 +39,12 @@
             "Troubles de l'attachement"
         ],
         "approaches": [
-            "Psychothérapie psychodynamique",
-            "Approche centrée sur la personne",
             "Approche intégrative",
-            "Pleine conscience (MBSR)"
+            "Théorie de l'attachement",
+            "Analyse transactionnelle",
+            "Bioénergie",
+            "Gestalt-thérapie",
+            "LI-ICV (Lifespan Integration)"
         ],
         "languages": [
             "Français",
@@ -135,9 +137,9 @@
         "mbct": false,
         "rebt": false,
         "exposureTherapy": false,
-        "psychodynamic": true,
+        "psychodynamic": false,
         "psychoanalytic": false,
-        "personCentered": true,
+        "personCentered": false,
         "gestalt": false,
         "existential": false,
         "systemicFamily": false,
@@ -146,12 +148,12 @@
         "solutionFocused": false,
         "narrativeTherapy": false,
         "strategicTherapy": false,
-        "integrative": true,
+        "integrative": false,
         "ipt": false,
         "eft": false,
         "emdr": false,
         "clinicalHypnosis": false,
-        "mindfulnessMbsr": true,
+        "mindfulnessMbsr": false,
         "sexTherapy": false,
         "playTherapy": false,
         "artTherapy": false,
@@ -169,7 +171,7 @@
         "sexology": []
     },
     "aboutPage": {
-        "intro": "\nJe crois profondément à la liberté et la responsabilité que chacun peut se donner face à un scénario de vie initial, ou d'évènements rencontrés, de re-décider dans sa vie personnelle et professionnelle; et par la thérapie LI-ICV (Lifepan Intégration - Intégration du cycle de la vie), de reprogrammer neurologiquement les évènements vécus, faire comprendre au corps que les évènements douloureux sont passés.\n\nMa double casquette de Psychologue du travail et Psychologue-Psychothérapeute ARS me permet de vous accompagner de manière intégrative, dans un système qui vous est propre et unique.\nQuel que soient vos besoins, je suis à votre écoute et là pour vous aider sans jugement. La thérapie est un processus de découverte de soi et lors de mes séances, j'encourage la transformation par l'adoption d'une attitude positive et de nouvelles habitudes, et par un accordage entre votre esprit et votre corps. J'ai les outils et l'expériences professionnelle pour vous aider à devenir qui vous êtes.",
+        "intro": "\nJe crois profondément à la liberté et la responsabilité que chacun peut se donner face à un scénario de vie initial, ou d'évènements rencontrés, de re-décider dans sa vie personnelle et professionnelle; et par la thérapie LI-ICV (Lifespan Integration - Intégration du cycle de la vie), de reprogrammer neurologiquement les évènements vécus, faire comprendre au corps que les évènements douloureux sont passés.\n\nMa double casquette de Psychologue du travail et Psychologue-Psychothérapeute ARS me permet de vous accompagner de manière intégrative, dans un système qui vous est propre et unique.\nQuel que soient vos besoins, je suis à votre écoute et là pour vous aider sans jugement. La thérapie est un processus de découverte de soi et lors de mes séances, j'encourage la transformation par l'adoption d'une attitude positive et de nouvelles habitudes, et par un accordage entre votre esprit et votre corps. J'ai les outils et l'expériences professionnelle pour vous aider à devenir qui vous êtes.",
         "sidebarSummary": "Psychologue du travail et psychothérapeute à Versailles, j'accompagne les entreprises et je reçois des adultes et grands adolescents (à partir du lycée) à mon cabinet et/ou en visio, pour des problématiques professionnelles et/ou personnelles."
     },
     "contact": {

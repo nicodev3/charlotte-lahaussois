@@ -15,6 +15,7 @@ interface Props {
   hidePageHeader?: boolean;
   heading?: string;
   showAppointment?: boolean;
+  breadcrumbParent?: { href: string; label: string };
 }
 
 const {
@@ -24,12 +25,13 @@ const {
   hidePageHeader = false,
   heading = title,
   showAppointment = true,
+  breadcrumbParent,
 } = Astro.props;
 ---
 
 <BaseLayout title={`${title} — ${client.seo.siteName}`} description={description}>
   <Header />
-  <Breadcrumb currentLabel={title} />
+  <Breadcrumb currentLabel={title} parent={breadcrumbParent} />
 
   <main id="contenu" class="home-container interior-page" data-component="page">
     {!hidePageHeader && (

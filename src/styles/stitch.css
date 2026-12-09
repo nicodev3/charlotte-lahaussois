@@ -813,3 +813,51 @@ textarea::placeholder {
     transition: none;
   }
 }
+
+/* Menu principal : sous-menu « Accompagnements » (survol ou focus clavier). */
+.home-nav-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.home-nav-group > a {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 44px;
+}
+.home-nav-group > a:hover {
+  text-decoration: underline;
+}
+.home-nav-submenu {
+  position: absolute;
+  top: 100%;
+  left: -1rem;
+  z-index: 30;
+  display: none;
+  min-width: 250px;
+  padding: 0.5rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-rule);
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 30px rgb(33 63 69 / 10%);
+}
+.home-nav-group:hover .home-nav-submenu,
+.home-nav-group:focus-within .home-nav-submenu {
+  display: block;
+}
+.home-nav-submenu a {
+  display: block;
+  padding: 0.75rem 0.875rem;
+  border-radius: 0.5rem;
+}
+.home-nav-submenu a:hover,
+.home-nav-submenu a[aria-current="page"] {
+  background: var(--color-accent);
+}
+.home-menu nav > a.home-menu-child {
+  padding-block: 0.5rem;
+  padding-left: 1.75rem;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}

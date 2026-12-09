@@ -6,9 +6,11 @@
  */
 interface Props {
   currentLabel: string;
+  /** Rubrique parente quand l’URL est plate (ex. un accompagnement sous « Accompagnements »). */
+  parent?: { href: string; label: string };
 }
 
-const { currentLabel } = Astro.props;
+const { currentLabel, parent } = Astro.props;
 const currentPath = Astro.url.pathname;
 
 const PARENT_LABELS: Record<string, string> = {
@@ -21,7 +23,7 @@ const parents = segments.slice(0, -1).map((segment, index) => ({
   label: PARENT_LABELS[segment] ?? segment,
 }));
 
-const crumbs = [{ href: "/", label: "Accueil" }, ...parents];
+const crumbs = [{ href: "/", label: "Accueil" }, ...(parent ? [parent] : []), ...parents];
 ---
 
 {segments.length > 0 && (
