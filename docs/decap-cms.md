@@ -10,12 +10,12 @@ L’interface est sur **`/admin/`**. Chaque enregistrement crée un commit GitHu
 
 Le CMS est réservé au **client** (praticien). Le **développeur** gère le reste dans le template Astro et dans `client.json`.
 
-| Collection        | Fichiers                               | Qui                                      | Création                                                          |
-| ----------------- | -------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------- |
-| Articles          | `src/content/pages/*.md`               | Client                                   | oui                                                               |
-| Accueil           | `src/content/site-copy/accueil.md`     | Client (chapô + introduction uniquement) | non                                                               |
-| Tarifs            | `src/content/site-copy/tarifs.md`      | Client (prestations / prix uniquement)   | non                                                               |
-| Pages d’approches | `src/content/practice-pages/{slug}.md` | Client                                   | uniquement si `practicePageEnabled` est `true` dans `client.json` |
+| Collection        | Fichiers                               | Qui                                    | Création                                                          |
+| ----------------- | -------------------------------------- | -------------------------------------- | ----------------------------------------------------------------- |
+| Articles          | `src/content/pages/*.md`               | Client                                 | oui                                                               |
+| Accueil           | `src/content/site-copy/accueil.md`     | Client (présentation + introduction)   | non                                                               |
+| Tarifs            | `src/content/site-copy/tarifs.md`      | Client (prestations / prix uniquement) | non                                                               |
+| Pages d’approches | `src/content/practice-pages/{slug}.md` | Client                                 | uniquement si `practicePageEnabled` est `true` dans `client.json` |
 
 La collection « Pages d’approches » est générée au build : une page n’apparaît dans `/admin/` qu’après `practicePageEnabled.<id>: true` **et** un rebuild. Si aucune approche n’est activée, la collection est absente.
 

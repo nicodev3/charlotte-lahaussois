@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ChevronDown, Menu } from "@lucide/astro";
+import { ArrowRight, ChevronDown, Menu, Phone } from "@lucide/astro";
 import { Image } from "astro:assets";
 import logo from "../assets/logo-charlotte-lahaussois.png";
 import { client } from "../lib/client";
@@ -17,6 +17,7 @@ const bookingAttributes = bookingPrimaryIsExternal(bookingHref)
   ? { target: "_blank", rel: "noopener noreferrer" }
   : {};
 const links = await getMainNavigation();
+const phoneDigits = b.phone.replace(/\s/g, "");
 const currentPath = Astro.url.pathname.replace(/\/?$/, "/");
 /** « page » sur le lien courant, « true » sur la rubrique qui contient la page courante. */
 const currentState = (link: (typeof links)[number]) =>
@@ -78,10 +79,28 @@ const currentState = (link: (typeof links)[number]) =>
       </summary>
       <nav aria-label="Navigation mobile">
         {links.map((link) => (
-          <a href={link.href} aria-current={currentState(link)}>
-            {link.label}
-          </a>
+          <>
+            <a href={link.href} aria-current={currentState(link)}>
+              {link.label}
+            </a>
+            {link.children?.map((child) => (
+              <a
+                class="home-menu-child"
+                href={child.href}
+                aria-current={currentPath === child.href ? "page" : undefined}
+              >
+                {child.label}
+              </a>
+            ))}
+          </>
         ))}
+        <a href="/contact/" aria-current={currentPath === "/contact/" ? "page" : undefined}>
+          Contact
+        </a>
+        <a class="home-menu-phone" href={`tel:${phoneDigits}`}>
+          <Phone size={18} aria-hidden="true" />
+          {phoneDigits.replace(/(\d{2})(?=\d)/g, "$1 ")}
+        </a>
         <a class="home-button" href={bookingHref} {...bookingAttributes}>
           {bookingLabel}
         </a>

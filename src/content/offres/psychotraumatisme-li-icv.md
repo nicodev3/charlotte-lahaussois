@@ -18,7 +18,7 @@ Elle s’appuie sur une « ligne du temps » : une suite de souvenirs, année ap
 
 C’est une approche douce, qui ne demande pas de raconter ou de revivre l’événement dans le détail. Elle convient aux traumatismes ponctuels comme aux blessures plus anciennes liées à l’attachement.
 
-Je suis praticienne agréée LI-ICV et membre de l’association LI France.
+Je suis praticienne agréée LI-ICV depuis 2023 et membre de l’association LI France.
 
 ## Une approche du trauma attentive au corps
 
@@ -31,6 +31,7 @@ Cet accompagnement s’adresse aux adultes et aux grands adolescents (à partir 
 - un accident, une agression, un événement violent ou soudain ;
 - un deuil difficile ou traumatique ;
 - des violences ou du harcèlement, y compris au travail ;
+- des traumas complexes, liés à des blessures répétées, souvent anciennes ;
 - une enfance marquée par l’insécurité, la négligence ou des ruptures de lien ;
 - des réactions qui vous dépassent sans que vous en compreniez l’origine.
 

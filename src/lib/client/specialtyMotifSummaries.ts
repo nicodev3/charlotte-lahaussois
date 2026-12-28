@@ -59,10 +59,16 @@ const builtSummaries: Record<string, string> = Object.fromEntries(
 
 export const SPECIALTY_MOTIF_SUMMARIES: Readonly<Record<string, string>> = builtSummaries;
 
+/** Motifs propres à cette cliente, hors liste du formulaire. */
+const CLIENT_MOTIF_SUMMARIES: Readonly<Record<string, string>> = {
+  "Traumas complexes":
+    "Un travail en douceur avec le LI-ICV (Intégration du cycle de la vie), pour des blessures répétées, souvent anciennes. Le rythme reste le vôtre.",
+};
+
 export function getSpecialtyMotifSummary(label: string): string {
   const key = label.trim();
   if (Object.prototype.hasOwnProperty.call(SPECIALTY_MOTIF_SUMMARIES, key)) {
     return SPECIALTY_MOTIF_SUMMARIES[key]!;
   }
-  return FALLBACK_CUSTOM_SPECIALTY_SUMMARY;
+  return CLIENT_MOTIF_SUMMARIES[key] ?? FALLBACK_CUSTOM_SPECIALTY_SUMMARY;
 }

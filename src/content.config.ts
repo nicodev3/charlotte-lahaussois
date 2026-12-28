@@ -34,6 +34,9 @@ const offers = defineCollection({
 const siteCopy = defineCollection({
   loader: glob({ pattern: "**/[^_]*.{md,mdx}", base: "./src/content/site-copy" }),
   schema: z.object({
+    titre: z.string().optional(),
+    citation: z.string().optional(),
+    presentation: z.string().optional(),
     chapo: z.string().optional(),
     introduction: z.string().optional(),
     items: z

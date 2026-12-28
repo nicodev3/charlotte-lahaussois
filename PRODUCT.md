@@ -32,7 +32,7 @@ Les consultations sont proposées au cabinet à Versailles / Le Chesnay et en vi
 
 ## Brand Commitments
 
-Charlotte Lahaussois est présentée comme « Psychologue du travail & psychothérapeute ». La voix doit rester à l’écoute, sans jugement, respectueuse de la liberté, de la responsabilité et de l’unicité de chaque personne.
+Charlotte Lahaussois est présentée comme « Psychothérapeute ARS et psychologue du travail ». La voix doit rester à l’écoute, sans jugement, respectueuse de la liberté, de la responsabilité et de l’unicité de chaque personne.
 
 ## Evidence on Hand
 

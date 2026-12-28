@@ -94,9 +94,12 @@ export function getDecapConfig() {
         files: [
           {
             name: "accueil",
-            label: "Accueil — chapô et introduction",
+            label: "Accueil — présentation et introduction",
             file: "src/content/site-copy/accueil.md",
             fields: [
+              { label: "Titre professionnel", name: "titre", widget: "string" },
+              { label: "Citation (sans guillemets)", name: "citation", widget: "string" },
+              { label: "Texte de présentation", name: "presentation", widget: "text" },
               { label: "Chapô", name: "chapo", widget: "text" },
               { label: "Introduction", name: "introduction", widget: "text" },
             ],

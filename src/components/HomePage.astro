@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ChevronDown, MapPin, Video } from "@lucide/astro";
+import { ArrowRight, ChevronDown, MapPin, Phone, Video } from "@lucide/astro";
 import { client } from "../lib/client";
 import { getOffers } from "../lib/offers";
 import { getSiteCopy } from "../lib/siteCopy";
@@ -22,7 +22,9 @@ const bookingAttributes = bookingPrimaryIsExternal(bookingHref)
   ? { target: "_blank", rel: "noopener noreferrer" }
   : {};
 const copy = await getSiteCopy("accueil");
+const presentation = (copy.data.presentation ?? "").split(/\n\s*\n/).filter((text) => text.trim());
 const consultation = client.pricing.items[0];
+const phoneDigits = b.phone.replace(/\s/g, "");
 const reducedRateNote = client.pricing.reducedRateNote?.trim();
 /** Jours tirés des horaires de contact : « VISIO uniquement » distingue les jours sans cabinet. */
 const hourRows = enabledContactHoursRows(client.contact.hours);
@@ -90,6 +92,46 @@ const companyServices = [
     text: "Ateliers et formations sur l’épuisement professionnel, les risques psychosociaux, le stress et les relations au travail.",
   },
 ];
+const axes = [
+  {
+    title: "La personne et ses relations",
+    items: [
+      "Psychothérapie et connaissance de soi",
+      "Difficultés émotionnelles et relationnelles",
+      "Estime et confiance en soi",
+      "Transitions et questionnements existentiels",
+      "Relation à soi et aux autres",
+    ],
+    slug: "approche-integrative",
+    dark: true,
+  },
+  {
+    title: "Les traumatismes et l’histoire de vie (LI-ICV)",
+    items: [
+      "Accompagnement des traumatismes psychiques",
+      "Traumatismes relationnels et expériences précoces",
+      "Difficultés liées aux expériences passées",
+      "Accompagnement avec le LI-ICV (Intégration du cycle de la vie)",
+    ],
+    slug: "psychotraumatisme-li-icv",
+    dark: false,
+  },
+  {
+    title: "La personne dans son environnement professionnel",
+    items: [
+      "Souffrance au travail",
+      "Burn-out et épuisement professionnel",
+      "Difficultés relationnelles et conflits professionnels",
+      "Reconstruction après un épuisement",
+      "Questionnement sur sa place et son devenir professionnel",
+    ],
+    slug: "souffrance-au-travail",
+    dark: true,
+  },
+].map((axis) => ({
+  ...axis,
+  offer: particulierOffers.find((offer) => offer.href.includes(axis.slug)),
+}));
 const approaches = [
   {
     label: "LI-ICV (Intégration du cycle de la vie)",
@@ -119,15 +161,33 @@ const approaches = [
 <main id="contenu" class="home-page" data-component="home-page">
   <section class="home-container home-hero" aria-labelledby="accueil-titre">
     <div class="home-hero-copy">
-      <h1 id="accueil-titre">
-        Retrouver des repères, <span>dans sa vie personnelle</span> <span>comme au travail.</span>
-      </h1>
+      <h1 id="accueil-titre">{b.fullName}</h1>
       <p class="home-intro">
-        {b.fullName}, {b.title.toLowerCase().replace(" & ", " et ")} à {b.city.replace(" - ", " – ")} et en visioconférence.
+        <strong>{copy.data.titre ?? b.title.replace(" & ", " et ")}</strong>
+        <span>À {b.city.replace(" - ", " – ")} et en visioconférence</span>
       </p>
+      {copy.data.citation && <p class="home-quote">«&nbsp;{copy.data.citation}&nbsp;»</p>}
       <a class="home-button home-hero-cta" href={bookingHref} {...bookingAttributes}>
         {bookingLabel} <ArrowRight size={19} aria-hidden="true" />
       </a>
+      <div class="home-hero-facts">
+        <a href={`tel:${phoneDigits}`}>
+          <Phone size={18} aria-hidden="true" />
+          {phoneDigits.replace(/(\d{2})(?=\d)/g, "$1 ")}
+        </a>
+        {consultation && (
+          <a class="home-hero-price" href="#modalites">
+            {consultation.price} € les {consultation.durationMinutes} min
+          </a>
+        )}
+      </div>
+      {presentation.length > 0 && (
+        <div class="home-presentation">
+          {presentation.map((text) => (
+            <p>{text}</p>
+          ))}
+        </div>
+      )}
       <nav class="home-entries" aria-label="Vous venez">
         <a class="home-entry" href="#accompagnements">
           <span>
@@ -228,30 +288,43 @@ const approaches = [
 
   <section
     id="accompagnements"
-    class="home-container home-concerns"
+    class="home-container home-axes"
     aria-labelledby="accompagnements-titre"
   >
-    <div class="home-section-intro">
-      <h2 id="accompagnements-titre">Mes accompagnements</h2>
-      <p>
-        Un événement, une période difficile, un sentiment qui s’installe. Vous pouvez venir avec vos
-        questions, même si les mots ne sont pas encore là.
-      </p>
-      <a class="home-text-link" href="/accompagnements/">
-        Tous les accompagnements <ArrowRight size={18} aria-hidden="true" />
-      </a>
-    </div>
-    <div class="home-concern-list">
-      {particulierOffers.map((offer) => (
-        <a class="home-concern" href={offer.href}>
-          <div>
-            <h3>{offer.entry.data.title}</h3>
-            <p>{offer.entry.data.summary}</p>
-          </div>
-          <ArrowRight size={22} stroke-width={1.5} aria-hidden="true" />
+    <div class="home-section-intro home-axes-intro">
+      <h2 id="accompagnements-titre">Mes accompagnements, avec un regard attachementiste</h2>
+      <div>
+        <p>
+          Un événement, une période difficile, un sentiment qui s’installe. Vous pouvez venir avec
+          vos questions, même si les mots ne sont pas encore là.
+        </p>
+        <a class="home-text-link" href="/accompagnements/">
+          Tous les accompagnements <ArrowRight size={18} aria-hidden="true" />
         </a>
+      </div>
+    </div>
+    <div class="home-axis-list">
+      {axes.map((axis) => (
+        <article class:list={["home-axis", { "home-axis-dark": axis.dark }]}>
+          <h3>{axis.title}</h3>
+          <ul>
+            {axis.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          {axis.offer && (
+            <a class="home-text-link" href={axis.offer.href}>
+              {axis.offer.entry.data.title} <ArrowRight size={18} aria-hidden="true" />
+            </a>
+          )}
+        </article>
       ))}
     </div>
+    <p class="home-axes-closing">
+      Nous ne choisissons pas toujours ce que nous avons vécu, mais nous pouvons être accompagnés
+      pour ne plus être uniquement définis par ce que nous avons vécu et retrouver une capacité
+      d’agir sur notre devenir.
+    </p>
   </section>
 
   {companyOffer && (
